@@ -63,7 +63,7 @@ rm -rf ./tmp/pack-review
 ### Routing Configuration
 - [ ] All routes use `__group` field — NOT `input_id` (breaks on source rename)
 - [ ] No hardcoded `input_id` references anywhere in route filters
-- [ ] All sources set a `datatype` field through their `metadata`
+- [ ] All sources have a `data_type` field defined
 - [ ] Route filter expressions are valid Cribl JS expressions
 - [ ] Route filter expressions actually evaluate to dynamic conditions (not static truthy values)
 - [ ] Default/catch-all route exists
@@ -167,7 +167,7 @@ These are the non-negotiable standards enforced during review:
 | Pack ID format | `cc-edge-<source>-io` for edge packs, `cc-stream-<source>-io` for stream packs |
 | Pipeline naming | Never `main` — always descriptive |
 | Routing field | Always `__group`, never `input_id` |
-| Source metadata | `datatype` field required on all sources |
+| Source metadata | `data_type` field required on all sources |
 | Destinations | Prefer global destinations over per-pack duplicates |
 | File paths | Always environment variables, never hardcoded |
 | PII | Must be masked before any destination |
