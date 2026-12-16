@@ -25,13 +25,13 @@ description: >-
 - Use when clarifying Cribl terms: [glossary](references/glossary.md).
 
 [standards]: https://docs.cribl.io/edge/packs-standards/
-[inputs]: https://docs.cribl.io/edge/4.20/inputsyml/
-[apple]: https://docs.cribl.io/edge/4.20/sources-apple-unified-logs/
-[macos]: https://docs.cribl.io/edge/4.20/deploy-macos/
-[file-monitor]: https://docs.cribl.io/edge/4.20/sources-file-monitor/
-[exec]: https://docs.cribl.io/edge/4.20/sources-exec/
-[mask]: https://docs.cribl.io/edge/4.20/expressions-mask/
-[variables]: https://docs.cribl.io/edge/4.20/pack-config-management-plan/
-[routes]: https://docs.cribl.io/edge/4.20/routes/
-[pipelines]: https://docs.cribl.io/edge/4.20/pipelines/
+[inputs]: https://docs.cribl.io/edge/inputsyml/
+[apple]: https://docs.cribl.io/edge/sources-apple-unified-logs/
+[macos]: https://docs.cribl.io/edge/deploy-macos/
+[file-monitor]: https://docs.cribl.io/edge/sources-file-monitor/
+[exec]: https://docs.cribl.io/edge/sources-exec/
+[mask]: https://docs.cribl.io/edge/expressions-mask/
+[variables]: https://docs.cribl.io/edge/pack-config-management-plan/
+[routes]: https://docs.cribl.io/edge/routes/
+[pipelines]: https://docs.cribl.io/edge/pipelines/
 [git]: https://docs.cribl.io/edge/pack-config-management-external-git-repo/
