@@ -12,7 +12,7 @@ disabled hash group using `C.Mask.sha256` and the Pack variable
 ```text
 username == null
   ? username
-  : C.Mask.sha256(String(username) + C.vars.vct_hash_salt)
+  : C.Mask.sha256(String(username) + (C.vars.vct_hash_salt ?? ''))
 ```
 
 **VisiCore addition:** Cover direct and nested identity fields, plus identity

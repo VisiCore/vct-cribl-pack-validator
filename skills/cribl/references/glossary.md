@@ -3,11 +3,8 @@
 Use the official [Edge `inputs.yml` schema][schema], [Routes guide][routes],
 and [Pack variable plan][variables] for full product behavior.
 
-- **Source / input:** Cribl’s UI calls a collector configuration a Source;
-  serialized Pack configuration stores it under `inputs` ([schema][schema]).
-- **`metadata.datatype` / `data_type`:** A Source metadata entry named
-  `datatype` creates the `datatype` event field; `data_type` is a legacy name,
-  not an alias ([schema][schema], [Routes][routes]).
+- **Source / input:** the same object; see the [schema][schema].
+- **`datatype` / `data_type`:** `data_type` is not an alias for `datatype`.
 
 [schema]: https://docs.cribl.io/edge/4.20/inputsyml/
 [routes]: https://docs.cribl.io/edge/4.20/routes/

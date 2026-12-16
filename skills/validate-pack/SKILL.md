@@ -84,4 +84,4 @@ unverified behavior as unverified; do not infer live deployment, runtime
 behavior, or data delivery from static pack files.
 
 [profile]: ../visicore-cribl-packs/SKILL.md
-[checklist]: https://docs.cribl.io/stream/packs-standards/
+[checklist]: https://docs.cribl.io/edge/packs-standards/

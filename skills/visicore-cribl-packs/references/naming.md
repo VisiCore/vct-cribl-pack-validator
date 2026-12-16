@@ -8,4 +8,4 @@ Dispensary must follow [Cribl’s Pack ID rule][standards] instead.
 **VisiCore addition:** Prefix internal fields and streamtags with `vct_`.
 Do not use `vct` as a Pack ID prefix.
 
-[standards]: https://docs.cribl.io/stream/packs-standards/
+[standards]: https://docs.cribl.io/edge/packs-standards/

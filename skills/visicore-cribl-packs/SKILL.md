@@ -14,7 +14,7 @@ skill contains only VisiCore pack rules.
 
 - **VisiCore difference from Cribl:** Internal Git-deployed Packs use the
   VisiCore ID scheme. Packs for the Cribl Packs Dispensary follow
-  [Cribl’s Pack ID rule](https://docs.cribl.io/stream/packs-standards/)
+  [Cribl’s Pack ID rule](https://docs.cribl.io/edge/packs-standards/)
   instead. See [naming](references/naming.md).
 - **VisiCore addition:** Internal fields and streamtags use the `vct_`
   prefix. See [naming](references/naming.md).

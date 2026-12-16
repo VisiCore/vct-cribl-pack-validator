@@ -10,4 +10,4 @@ resulting `datatype` event field.
 use `pipeline: passthru`. Follow Cribl’s [Pack Review Checklist][checklist]
 for generic Route/Pipeline requirements.
 
-[checklist]: https://docs.cribl.io/stream/packs-standards/
+[checklist]: https://docs.cribl.io/edge/packs-standards/

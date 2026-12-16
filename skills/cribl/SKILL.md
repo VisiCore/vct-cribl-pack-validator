@@ -24,7 +24,7 @@ description: >-
   [deployment examples](references/deployment-gitops.md).
 - Use when clarifying Cribl terms: [glossary](references/glossary.md).
 
-[standards]: https://docs.cribl.io/stream/packs-standards/
+[standards]: https://docs.cribl.io/edge/packs-standards/
 [inputs]: https://docs.cribl.io/edge/4.20/inputsyml/
 [apple]: https://docs.cribl.io/edge/4.20/sources-apple-unified-logs/
 [macos]: https://docs.cribl.io/edge/4.20/deploy-macos/

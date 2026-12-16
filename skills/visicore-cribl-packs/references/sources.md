@@ -5,9 +5,8 @@
 
 ## Apple Unified Logs
 
-**VisiCore addition:** Leave `readMode` unset. Cribl's default, "From last
-entry", reads only new events, so enabling a Source does not backfill the log
-store. See Cribl's [Apple Unified Logs Source][apple] documentation.
+**VisiCore addition:** Leave `readMode` unset so the Source uses Cribl's
+[default][apple].
 
 ```yaml
 # Other supported fields:
