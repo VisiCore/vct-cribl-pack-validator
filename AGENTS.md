@@ -20,11 +20,9 @@ vct-cribl-pack-validator/
 ## Editing Rules
 
 - Put generic Cribl guidance and official product links in `skills/cribl/`.
-- Put VisiCore-only choices in `skills/visicore-cribl-packs/`. Label each as
-  a VisiCore difference or addition.
-- Keep `skills/validate-pack/` scoped to VisiCore packs. It links to the
-  current Cribl checklist and every VisiCore rule. Do not copy checklist
-  items into the skill.
+- Put VisiCore pack rules in `skills/visicore-cribl-packs/`.
+- `skills/validate-pack/SKILL.md` holds every validation check. It also
+  links to Cribl's current checklist and the VisiCore pack rules.
 - The old `.claude/skills/validate-pack/SKILL.md` path remains a compatibility
   symlink to the canonical validator skill.
 

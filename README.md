@@ -1,59 +1,168 @@
 # VCT Cribl Pack Validator
 
-This repository distributes three Claude Code skills:
+AI-powered Cribl pack review and validation using Claude Code. Point it at a `.crbl` file, get a structured review report back.
 
-- `cribl` links to generic Cribl guidance and official product documentation.
-- `visicore-cribl-packs` contains only VisiCore pack rules.
-- `validate-pack` checks VisiCore packs against Cribl’s current checklist and
-  the VisiCore rules.
+The repo ships one Claude Code plugin, `visicore-cribl`, with three skills:
 
-Keep generic Cribl guidance in `cribl` and VisiCore rules in
-`visicore-cribl-packs`.
+- `validate-pack` — the pack review below
+- `visicore-cribl-packs` — VisiCore pack rules (naming, routing, releases, testing)
+- `cribl` — generic Cribl guidance and official documentation links
 
-## Install
+The plugin version is in `.claude-plugin/plugin.json`.
 
-Register the marketplace and enable the plugin in Claude Code settings:
+---
+
+## What It Does
+
+Validates Cribl packs against the official pack standards published by Cribl:
+
+- [Cribl Stream pack standards](https://docs.cribl.io/stream/packs-standards/)
+- [Cribl Edge pack standards](https://docs.cribl.io/edge/packs-standards/)
+
+Coverage areas:
+
+- **Naming & ID conventions** — pack IDs, pipeline names, route names
+- **Routing configuration** — `__group` vs `input_id`, `datatype` fields
+- **Source & destination review** — hardcoded paths, duplicate destinations
+- **Pipeline & function audit** — ordering, redundancy, risky logic
+- **PII & security check** — mask coverage, credential hygiene
+- **Test coverage gap analysis** — what tests exist and what's missing
+
+---
+
+## Prerequisites
+
+- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed
+- A Cribl `.crbl` pack file to validate
+
+---
+
+## Installation
+
+Clone the repo:
+
+```bash
+git clone https://github.com/VisiCore/vct-cribl-pack-validator
+cd vct-cribl-pack-validator
+```
+
+To use the skills from **any directory**, add the marketplace and plugin to your Claude Code settings (`~/.claude/settings.json`, or a repo's `.claude/settings.json`):
 
 ```json
 {
   "extraKnownMarketplaces": {
     "vct-cribl": {
-      "source": {
-        "source": "github",
-        "repo": "VisiCore/vct-cribl-pack-validator"
-      }
+      "source": { "source": "github", "repo": "VisiCore/vct-cribl-pack-validator" }
     }
   },
-  "enabledPlugins": {
-    "visicore-cribl@vct-cribl": true
-  }
+  "enabledPlugins": { "visicore-cribl@vct-cribl": true }
 }
 ```
 
-Then install the plugin once per user:
+Or install it once per user: `claude plugin install visicore-cribl@vct-cribl`.
 
-```sh
-claude plugin install visicore-cribl@vct-cribl
+---
+
+## Usage
+
+From any Claude Code session:
+
+```text
+/visicore-cribl:validate-pack my-pack.crbl
+/visicore-cribl:validate-pack /path/to/your-pack.crbl
 ```
 
-See the [Claude Code settings reference][settings] and [marketplace
-guide][marketplace]. The GitHub source is private and requires authorized
-access.
+Inside this repo, `/validate-pack` also works.
 
-## Use
+The skill unpacks the `.crbl`, runs all validation checks, outputs the report, saves it to `./reports/`, and cleans up automatically.
 
-Use the [generic Cribl skill](skills/cribl/SKILL.md) for official Cribl
-guidance. Use the [VisiCore pack rules](skills/visicore-cribl-packs/SKILL.md)
-for local requirements. In plugin mode, invoke the validator with
-`/visicore-cribl:validate-pack <path-to-crbl>`.
+---
 
-Legacy `.claude/skills` discovery continues to provide `/validate-pack`; it
-remains a compatibility symlink to the canonical skill.
+## Report Output
 
-## Repository Guidance
+Reports are saved to `./reports/<pack_id>-<date>.md` and look like this:
 
-See [AGENTS.md](AGENTS.md) for repository structure and the rule that generic
-Cribl guidance and VisiCore-specific rules live in separate skills.
+```text
+════════════════════════════════════════════
+  CRIBL PACK REVIEW REPORT
+  Pack: cc-edge-http-collector-io
+  File: example-http-collector.crbl
+  Date: 2026-03-05
+════════════════════════════════════════════
 
-[settings]: https://code.claude.com/docs/en/settings-reference
-[marketplace]: https://code.claude.com/docs/en/plugins/create-marketplace
+## Pack Inventory
+- Sources: 2 (http-in, file-monitor)
+- Pipelines: 3 (parse-http, mask-pii, enrich)
+- Routes: 4
+- Destinations: 1
+- Functions used: Eval, Mask, Regex Extract, Drop
+
+## Passed (8)
+...
+
+## Warnings — Non-Blocking (2)
+...
+
+## Required Changes — Blocking (1)
+- Routing uses input_id: Route 'to-splunk' filters on __inputId.
+  Change to __group to prevent breaks on source rename.
+
+## Test Coverage
+...
+
+════════════════════════════════════════════
+  VERDICT: NEEDS CHANGES
+════════════════════════════════════════════
+```
+
+---
+
+## Pack Standards Enforced
+
+| Standard | Rule |
+|---|---|
+| Pack ID format | `visicore-<edge|stream>-<name>`, with `-io` when the pack includes a Source or Destination |
+| Pipeline naming | Never `main` — always descriptive |
+| Routing field | Always `__group`, never `input_id` |
+| Source metadata | `datatype` field required on all sources |
+| Destinations | Prefer global destinations (post March 2026) |
+| File paths | Always environment variables, never hardcoded |
+| PII | Must be masked before any destination |
+
+---
+
+## Repo Structure
+
+```text
+vct-cribl-pack-validator/
+├── .claude-plugin/        ← marketplace and plugin manifests
+├── skills/
+│   ├── validate-pack/
+│   │   └── SKILL.md   ← validation checks (single source of truth)
+│   ├── visicore-cribl-packs/  ← VisiCore pack rules
+│   └── cribl/                 ← generic Cribl guidance
+├── CLAUDE.md              ← repo context (no validation logic)
+└── README.md              ← this file
+```
+
+---
+
+## Contributing
+
+All validation logic lives in a single file:
+`skills/validate-pack/SKILL.md`. Update checks, report format, or
+standards there — no duplication to keep in sync.
+
+Pull requests welcome for additional validation checks and improvements.
+
+---
+
+## Background
+
+This tool was built to address the bottleneck of manual pack review. Cribl's
+pack ecosystem is growing significantly and the manual review process (naming
+script + human eyeballs) doesn't scale. This gives reviewers an automated first
+pass so human review time is focused on edge cases and judgment calls.
+
+Pairs well with the Cribl platform's March 2026 update introducing global
+destination access from packs and pack-to-pack routing.
