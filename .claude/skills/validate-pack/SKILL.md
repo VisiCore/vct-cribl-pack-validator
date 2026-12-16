@@ -1,0 +1,1 @@
+../../../skills/validate-pack/SKILL.md

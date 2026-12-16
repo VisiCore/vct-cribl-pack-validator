@@ -36,7 +36,7 @@ List and summarize what's in the pack:
 - Any lookup files or sample data
 
 ### Step 3 — Run Validation Checks
-Run ALL checks below and track pass/warn/fail for each.
+Run ALL checks below and track pass/warn/fail for each. Also check every item in Cribl's current [Pack Review Checklist](https://docs.cribl.io/edge/packs-standards/).
 
 ### Step 4 — Generate Report
 Output the structured review report (format defined below).
@@ -63,7 +63,7 @@ rm -rf ./tmp/pack-review
 ### Routing Configuration
 - [ ] All routes use `__group` field — NOT `input_id` (breaks on source rename)
 - [ ] No hardcoded `input_id` references anywhere in route filters
-- [ ] All sources have a `data_type` field defined
+- [ ] All sources set a `datatype` field through their `metadata`
 - [ ] Route filter expressions are valid Cribl JS expressions
 - [ ] Route filter expressions actually evaluate to dynamic conditions (not static truthy values)
 - [ ] Default/catch-all route exists
@@ -167,7 +167,7 @@ These are the non-negotiable standards enforced during review:
 | Pack ID format | `cc-edge-<source>-io` for edge packs, `cc-stream-<source>-io` for stream packs |
 | Pipeline naming | Never `main` — always descriptive |
 | Routing field | Always `__group`, never `input_id` |
-| Source metadata | `data_type` field required on all sources |
+| Source metadata | `datatype` field required on all sources |
 | Destinations | Prefer global destinations over per-pack duplicates |
 | File paths | Always environment variables, never hardcoded |
 | PII | Must be masked before any destination |
