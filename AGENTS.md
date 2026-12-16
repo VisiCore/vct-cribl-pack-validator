@@ -8,10 +8,9 @@ structured review reports.
 
 ```text
 vct-cribl-pack-validator/
-├── .claude/
-│   └── skills/
-│       └── validate-pack/
-│           └── SKILL.md   ← skill definition (single source of truth)
+├── skills/
+│   └── validate-pack/
+│       └── SKILL.md   ← skill definition (single source of truth)
 ├── CLAUDE.md              ← symlink to AGENTS.md
 ├── AGENTS.md              ← this file (repo context only)
 └── README.md              ← user-facing docs
@@ -20,7 +19,7 @@ vct-cribl-pack-validator/
 ## Editing Validation Rules
 
 All validation logic, checks, report format, and pack standards live in
-`.claude/skills/validate-pack/SKILL.md`. That file is the single source of
+`skills/validate-pack/SKILL.md`. That file is the single source of
 truth — there is no duplication to keep in sync.
 
 ## Using the Skill
