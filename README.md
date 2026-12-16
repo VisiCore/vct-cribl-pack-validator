@@ -22,7 +22,7 @@ Validates Cribl packs against the official pack standards published by Cribl:
 Coverage areas:
 
 - **Naming & ID conventions** — pack IDs, pipeline names, route names
-- **Routing configuration** — `__group` vs `input_id`, `datatype` fields
+- **Routing configuration** — `__group` vs `input_id`, `data_type` fields
 - **Source & destination review** — hardcoded paths, duplicate destinations
 - **Pipeline & function audit** — ordering, redundancy, risky logic
 - **PII & security check** — mask coverage, credential hygiene
@@ -124,7 +124,7 @@ Reports are saved to `./reports/<pack_id>-<date>.md` and look like this:
 | Pack ID format | `cc-edge-<source>-io` for edge packs, `cc-stream-<source>-io` for stream packs |
 | Pipeline naming | Never `main` — always descriptive |
 | Routing field | Always `__group`, never `input_id` |
-| Source metadata | `datatype` field required on all sources |
+| Source metadata | `data_type` field required on all sources |
 | Destinations | Prefer global destinations (post March 2026) |
 | File paths | Always environment variables, never hardcoded |
 | PII | Must be masked before any destination |
