@@ -14,6 +14,8 @@ C.Mask.sha256(username + C.vars.vct_hash_salt)
 The disabled group must cover direct and nested user-name fields. It must also
 include patterns that find and hash user names inside `eventMessage` and
 `_raw`, while preserving the rest of each message. Keep the group disabled.
+This is a deliberate operator decision: identity passes through by default,
+and operators who must mask it set `vct_hash_salt` and enable the group.
 Any change to which identity data may pass through requires a new PII decision.
 
 Mask or suppress other personal data before it reaches a Destination. Keep

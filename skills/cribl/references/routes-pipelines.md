@@ -8,7 +8,7 @@ JavaScript expression returning the datatype string:
 ```yaml
 metadata:
   - name: datatype
-    value: "'macos:unified_log'"
+    value: "'macos_unified_logs'"
 ```
 
 ## Route and Pipeline Pairs
@@ -19,19 +19,19 @@ with `targetContext: group`.
 
 ```yaml
 routes:
-  - id: macos-unified-log
-    name: macos-unified-log
-    final: false
+  - id: macos_unified_logs
+    name: macos_unified_logs
+    final: true
     disabled: false
-    filter: "datatype=='macos:unified_log'"
-    pipeline: macos-unified-log
+    filter: "datatype=='macos_unified_logs'"
+    pipeline: macos_unified_logs
     output: __group
     targetContext: group
   - id: default
     name: default
     final: true
     disabled: false
-    filter: true
+    filter: "true"
     pipeline: passthru
     output: __group
     targetContext: group

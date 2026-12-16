@@ -17,7 +17,7 @@ inputs:
     readMode: newest # Required Apple Unified Logs mode.
     metadata: # Required: add the pack datatype to every event.
       - name: datatype # Required metadata field name.
-        value: "'macos:unified_log'" # Required JavaScript string expression.
+        value: "'macos_unified_logs'" # Required JavaScript string expression.
     description: "Apple Unified Logs example" # Describe the Source's purpose.
     sendToRoutes: true # Required: send through the pack's routing table.
     streamtags: [] # Add pack streamtags when needed.
