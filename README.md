@@ -43,7 +43,7 @@ To use the `/validate-pack` skill from **any directory**, add this repo's skills
 ```json
 {
   "skills": [
-    "/path/to/vct-cribl-pack-validator/.claude/skills"
+    "/path/to/vct-cribl-pack-validator/skills"
   ]
 }
 ```
@@ -120,10 +120,9 @@ Reports are saved to `./reports/<pack_id>-<date>.md` and look like this:
 
 ```text
 vct-cribl-pack-validator/
-├── .claude/
-│   └── skills/
-│       └── validate-pack/
-│           └── SKILL.md   ← skill definition (single source of truth)
+├── skills/
+│   └── validate-pack/
+│       └── SKILL.md   ← skill definition (single source of truth)
 ├── CLAUDE.md              ← repo context (no validation logic)
 └── README.md              ← this file
 ```
@@ -133,7 +132,7 @@ vct-cribl-pack-validator/
 ## Contributing
 
 All validation logic lives in a single file:
-`.claude/skills/validate-pack/SKILL.md`. Update checks, report format, or
+`skills/validate-pack/SKILL.md`. Update checks, report format, or
 standards there — no duplication to keep in sync.
 
 Pull requests welcome for additional validation checks and improvements.
