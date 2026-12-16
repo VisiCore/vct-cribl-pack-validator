@@ -30,8 +30,8 @@ check every rule in the [VisiCore pack rules][profile].
 6. Save the report to `./reports/<pack_id>-<date>.md`. Use the Pack ID only
    if it matches `^[a-z0-9-]+$`; otherwise name the file
    `invalid-pack-id-<date>.md` and report the ID as a finding. Create
-   `reports/` if needed. Clean up only the temporary extraction directory created for
-   this review.
+   `reports/` if needed. Clean up only the temporary extraction directory
+   created for this review.
 
 ## Report Format
 
