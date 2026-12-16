@@ -1,11 +1,8 @@
 # Pack Naming
 
-**VisiCore difference from Cribl:** This scheme applies only to internal
-Git-deployed Packs: `visicore-<edge|stream>-<name>`. Append `-io` when a Pack
-includes a Source or Destination. Packs intended for the Cribl Packs
-Dispensary must follow [Cribl’s Pack ID rule][standards] instead.
+Pack IDs: `visicore-<edge|stream>-<name>`. Append `-io` when a Pack includes a
+Source or Destination. See Cribl's [Pack Review Checklist][standards].
 
-**VisiCore addition:** Prefix internal fields and streamtags with `vct_`.
-Do not use `vct` as a Pack ID prefix.
+Internal fields and streamtags use the `vct_` prefix.
 
 [standards]: https://docs.cribl.io/edge/packs-standards/
