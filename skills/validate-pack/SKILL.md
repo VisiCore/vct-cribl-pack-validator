@@ -36,7 +36,7 @@ List and summarize what's in the pack:
 - Any lookup files or sample data
 
 ### Step 3 — Run Validation Checks
-Run ALL checks below and track pass/warn/fail for each. Also check every item in Cribl's current [Pack Review Checklist](https://docs.cribl.io/edge/packs-standards/) and the [VisiCore pack rules](../visicore-cribl-packs/SKILL.md).
+Run ALL checks below and track pass/warn/fail for each. Also check every item in Cribl's current [Pack Review Checklist](https://docs.cribl.io/edge/packs-standards/).
 
 ### Step 4 — Generate Report
 Output the structured review report (format defined below).
@@ -54,7 +54,7 @@ rm -rf ./tmp/pack-review
 ## Validation Checks
 
 ### Naming & ID Conventions
-- [ ] Pack ID follows the [VisiCore naming](../visicore-cribl-packs/references/naming.md): `visicore-<edge|stream>-<name>`, with `-io` when the pack includes a Source or Destination
+- [ ] Pack ID follows correct prefix format: `cc-edge-<source>-io` for edge packs, `cc-stream-<source>-io` for stream packs
 - [ ] No pipeline is named `main` — all pipelines must have descriptive names
 - [ ] Route names are descriptive (not `route1`, `new_route`, etc.)
 - [ ] Source and destination IDs are kebab-case and descriptive
@@ -164,7 +164,7 @@ These are the non-negotiable standards enforced during review:
 
 | Standard | Rule |
 |---|---|
-| Pack ID format | `visicore-<edge|stream>-<name>`, with `-io` when the pack includes a Source or Destination |
+| Pack ID format | `cc-edge-<source>-io` for edge packs, `cc-stream-<source>-io` for stream packs |
 | Pipeline naming | Never `main` — always descriptive |
 | Routing field | Always `__group`, never `input_id` |
 | Source metadata | `datatype` field required on all sources |
