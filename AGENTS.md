@@ -1,29 +1,36 @@
 # Cribl Pack Validator — Repo Maintenance
 
-This repo contains the `/validate-pack` skill for Claude Code. The skill
-validates Cribl `.crbl` pack files against pack standards and produces
-structured review reports.
+This repository hosts the VisiCore Cribl plugin and three separate skills.
+Generic Cribl guidance and VisiCore pack rules must never share a skill.
 
 ## Repo Structure
 
 ```text
 vct-cribl-pack-validator/
+├── .claude-plugin/             ← marketplace and plugin manifests
 ├── skills/
-│   └── validate-pack/
-│       └── SKILL.md   ← skill definition (single source of truth)
-├── CLAUDE.md              ← symlink to AGENTS.md
-├── AGENTS.md              ← this file (repo context only)
-└── README.md              ← user-facing docs
+│   ├── cribl/                  ← generic Cribl guidance and official links
+│   ├── visicore-cribl-packs/   ← VisiCore-only pack rules
+│   └── validate-pack/          ← validator scoped to VisiCore packs
+├── .claude/skills/             ← legacy validation skill path
+├── AGENTS.md                   ← repository guidance
+└── README.md                   ← user-facing docs
 ```
 
-## Editing Validation Rules
+## Editing Rules
 
-All validation logic, checks, report format, and pack standards live in
-`skills/validate-pack/SKILL.md`. That file is the single source of
-truth — there is no duplication to keep in sync.
+- Put generic Cribl guidance and official product links in `skills/cribl/`.
+- Put VisiCore-only choices in `skills/visicore-cribl-packs/`. Label each as
+  a VisiCore difference or addition.
+- Keep `skills/validate-pack/` scoped to VisiCore packs. It links to the
+  current Cribl checklist and every VisiCore rule. Do not copy checklist
+  items into the skill.
+- The old `.claude/skills/validate-pack/SKILL.md` path remains a compatibility
+  symlink to the canonical validator skill.
 
-## Using the Skill
+## Using the Skills
 
-The skill is invoked with `/validate-pack <path-to-crbl>` from any Claude Code
-session that has this repo's skills available. See `README.md` for setup and
-usage details.
+In plugin mode, invoke the validator with
+`/visicore-cribl:validate-pack <path-to-crbl>`. Legacy `.claude/skills`
+discovery continues to provide `/validate-pack`. See `README.md` for setup
+details.
