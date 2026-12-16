@@ -5,12 +5,9 @@
 
 ## Apple Unified Logs
 
-**VisiCore addition:** Use Apple Unified Logs only on Cribl Edge Nodes running
-macOS. See Cribl’s [Apple Unified Logs Source][apple] and [macOS Edge
-installation][macos] documentation.
-
-**VisiCore addition:** Keep `readMode: newest`; verify this serialized value
-against a live Edge 4.20.4 export before use.
+**VisiCore addition:** Leave `readMode` unset. Cribl's default, "From last
+entry", reads only new events, so enabling a Source does not backfill the log
+store. See Cribl's [Apple Unified Logs Source][apple] documentation.
 
 ```yaml
 # Other supported fields:
@@ -20,7 +17,6 @@ inputs:
   in_macos_unified_logs:
     type: apple_unified_logs
     disabled: true
-    readMode: newest
     metadata:
       - name: datatype
         value: "'macos_unified_logs'"
@@ -62,5 +58,4 @@ inputs:
 Pack variables with macOS defaults.
 
 [apple]: https://docs.cribl.io/edge/4.20/sources-apple-unified-logs/
-[macos]: https://docs.cribl.io/edge/4.20/deploy-macos/
 [variables]: https://docs.cribl.io/edge/4.20/pack-config-management-plan/
