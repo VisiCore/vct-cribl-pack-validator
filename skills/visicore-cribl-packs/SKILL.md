@@ -1,7 +1,7 @@
 ---
 name: visicore-cribl-packs
 description: >-
-  Use for VisiCore Cribl pack rules. Generic Cribl guidance and official
+  Use for VisiCore pack rules only. Generic Cribl guidance and official
   documentation links live in the `cribl` skill.
 ---
 
