@@ -121,7 +121,7 @@ Reports are saved to `./reports/<pack_id>-<date>.md` and look like this:
 
 | Standard | Rule |
 |---|---|
-| Pack ID format | `visicore-<edge|stream>-<name>`, with `-io` when the pack includes a Source or Destination |
+| Pack ID format | `cc-edge-<source>-io` for edge packs, `cc-stream-<source>-io` for stream packs |
 | Pipeline naming | Never `main` — always descriptive |
 | Routing field | Always `__group`, never `input_id` |
 | Source metadata | `datatype` field required on all sources |
