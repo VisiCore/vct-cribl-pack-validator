@@ -2,6 +2,14 @@
 
 AI-powered Cribl pack review and validation using Claude Code. Point it at a `.crbl` file, get a structured review report back.
 
+The repo ships one Claude Code plugin, `visicore-cribl`, with three skills:
+
+- `validate-pack` — the pack review below
+- `visicore-cribl-packs` — VisiCore pack rules (naming, routing, releases, testing)
+- `cribl` — generic Cribl guidance and official documentation links
+
+The plugin version is in `.claude-plugin/plugin.json`.
+
 ---
 
 ## What It Does
@@ -14,7 +22,7 @@ Validates Cribl packs against the official pack standards published by Cribl:
 Coverage areas:
 
 - **Naming & ID conventions** — pack IDs, pipeline names, route names
-- **Routing configuration** — `__group` vs `input_id`, `data_type` fields
+- **Routing configuration** — `__group` vs `input_id`, `datatype` fields
 - **Source & destination review** — hardcoded paths, duplicate destinations
 - **Pipeline & function audit** — ordering, redundancy, risky logic
 - **PII & security check** — mask coverage, credential hygiene
@@ -38,15 +46,20 @@ git clone https://github.com/VisiCore/vct-cribl-pack-validator
 cd vct-cribl-pack-validator
 ```
 
-To use the `/validate-pack` skill from **any directory**, add this repo's skills to your user-level Claude Code settings (`~/.claude/settings.json`):
+To use the skills from **any directory**, add the marketplace and plugin to your Claude Code settings (`~/.claude/settings.json`, or a repo's `.claude/settings.json`):
 
 ```json
 {
-  "skills": [
-    "/path/to/vct-cribl-pack-validator/skills"
-  ]
+  "extraKnownMarketplaces": {
+    "vct-cribl": {
+      "source": { "source": "github", "repo": "VisiCore/vct-cribl-pack-validator" }
+    }
+  },
+  "enabledPlugins": { "visicore-cribl@vct-cribl": true }
 }
 ```
+
+Or install it once per user: `claude plugin install visicore-cribl@vct-cribl`.
 
 ---
 
@@ -55,9 +68,11 @@ To use the `/validate-pack` skill from **any directory**, add this repo's skills
 From any Claude Code session:
 
 ```text
-/validate-pack my-pack.crbl
-/validate-pack /path/to/your-pack.crbl
+/visicore-cribl:validate-pack my-pack.crbl
+/visicore-cribl:validate-pack /path/to/your-pack.crbl
 ```
+
+Inside this repo, `/validate-pack` also works.
 
 The skill unpacks the `.crbl`, runs all validation checks, outputs the report, saves it to `./reports/`, and cleans up automatically.
 
@@ -109,7 +124,7 @@ Reports are saved to `./reports/<pack_id>-<date>.md` and look like this:
 | Pack ID format | `cc-edge-<source>-io` for edge packs, `cc-stream-<source>-io` for stream packs |
 | Pipeline naming | Never `main` — always descriptive |
 | Routing field | Always `__group`, never `input_id` |
-| Source metadata | `data_type` field required on all sources |
+| Source metadata | `datatype` field required on all sources |
 | Destinations | Prefer global destinations (post March 2026) |
 | File paths | Always environment variables, never hardcoded |
 | PII | Must be masked before any destination |
@@ -120,9 +135,12 @@ Reports are saved to `./reports/<pack_id>-<date>.md` and look like this:
 
 ```text
 vct-cribl-pack-validator/
+├── .claude-plugin/        ← marketplace and plugin manifests
 ├── skills/
-│   └── validate-pack/
-│       └── SKILL.md   ← skill definition (single source of truth)
+│   ├── validate-pack/
+│   │   └── SKILL.md   ← validation checks (single source of truth)
+│   ├── visicore-cribl-packs/  ← VisiCore pack rules
+│   └── cribl/                 ← generic Cribl guidance
 ├── CLAUDE.md              ← repo context (no validation logic)
 └── README.md              ← this file
 ```
