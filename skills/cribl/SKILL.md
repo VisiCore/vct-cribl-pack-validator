@@ -13,7 +13,9 @@ This plugin is the single home for VisiCore Cribl pack rules. Use the
 ## Installing the Plugin
 
 Add the following two keys to `.claude/settings.json` or your user-level
-Claude Code settings. The source is the public GitHub repository.
+Claude Code settings. These project settings register the marketplace and
+enable its plugin; they do not install it. The source is private, so users
+need authorized GitHub access.
 
 ```json
 {
@@ -31,8 +33,16 @@ Claude Code settings. The source is the public GitHub repository.
 }
 ```
 
-See the [Claude Code settings reference](https://code.claude.com/docs/en/settings)
-for marketplace registration and enabled plugin settings.
+After the project marketplace is registered, install the plugin once per user:
+
+```sh
+claude plugin install visicore-cribl@vct-cribl
+```
+
+See the [Claude Code settings reference](https://code.claude.com/docs/en/settings-reference)
+for marketplace registration and enabled plugin settings, and the
+[marketplace guide](https://code.claude.com/docs/en/plugins/create-marketplace)
+for plugin namespacing.
 
 ## Current Rules
 

@@ -1,7 +1,8 @@
 # Cribl Pack Validator — Repo Maintenance
 
 This repository is the VisiCore Cribl rules home and Claude Code plugin
-marketplace. It contains the `cribl` group skill and `/validate-pack` skill.
+marketplace. It contains the `cribl` group skill and the
+`/visicore-cribl:validate-pack` plugin skill.
 
 ## Repo Structure
 
@@ -21,9 +22,12 @@ vct-cribl-pack-validator/
 Group rules live in `skills/cribl/SKILL.md` and its `references/` directory.
 Validation steps and report format live in `skills/validate-pack/SKILL.md`.
 The old `.claude/skills/validate-pack/SKILL.md` path remains as a compatibility
-symlink to the canonical skill.
+symlink to the canonical skill. Legacy `.claude/skills` directory discovery
+continues to provide `/validate-pack`.
 
 ## Using the Skill
 
-The validator is invoked with `/validate-pack <path-to-crbl>` from any Claude
-Code session where this plugin is enabled. See `README.md` for setup details.
+In plugin mode, invoke the validator with
+`/visicore-cribl:validate-pack <path-to-crbl>` where the plugin is enabled.
+Legacy `.claude/skills` directory discovery continues to provide
+`/validate-pack`. See `README.md` for setup details.

@@ -6,21 +6,23 @@ group skill for pack development and a validator skill for `.crbl` reviews.
 
 ## Install
 
-Register the marketplace and enable `visicore-cribl@vct-cribl` with the two
-settings keys shown in the [Cribl group skill](skills/cribl/SKILL.md#installing-the-plugin).
-Claude Code reads the plugin entry from
-[`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json).
+Use the two project settings keys in the [Cribl group skill](skills/cribl/SKILL.md#installing-the-plugin)
+to register the marketplace and enable its plugin. They do not install the
+plugin. After the project marketplace is registered, run
+`claude plugin install visicore-cribl@vct-cribl` once per user. The GitHub
+source is private and requires authorized access. Claude Code reads the plugin
+entry from [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json).
 
 ## Use
 
 Ask Claude Code to use the `cribl` skill when creating, testing, releasing, or
-deploying a pack. Invoke the validator with `/validate-pack <path-to-crbl>`.
-The [validator skill](skills/validate-pack/SKILL.md) defines the review
-workflow and report format.
+deploying a pack. In plugin mode, invoke the validator with
+`/visicore-cribl:validate-pack <path-to-crbl>`. The
+[validator skill](skills/validate-pack/SKILL.md) defines the review workflow
+and report format.
 
-Existing users who registered the repository's
-`.claude/skills` directory can keep that setting. Its
-`validate-pack/SKILL.md` file remains a compatibility symlink to the canonical
+Legacy `.claude/skills` directory discovery continues to provide
+`/validate-pack`; that path remains a compatibility symlink to the canonical
 plugin skill.
 
 ## Repository Guidance
