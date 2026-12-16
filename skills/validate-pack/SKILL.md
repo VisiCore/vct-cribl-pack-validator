@@ -20,15 +20,17 @@ check every rule in the [VisiCore pack rules][profile].
    commands as not run and continue with the artifact.
 2. Read Cribl’s current [Pack Review Checklist][checklist] at review time
    and evaluate every item. Do not copy checklist items into this skill.
-   For internal Git-deployed Packs, mark Dispensary-only items, such as the
-   Pack ID prefix, as not applicable.
+   VisiCore Packs follow the checklist except where a VisiCore rule states a
+   difference; mark only those items as not applicable, citing the rule.
 3. Check every rule in the [VisiCore pack rules][profile] and its references.
 4. Inventory Sources, Destinations, Routes, Pipelines, functions, lookups,
    and sample data.
 5. Unpack an exported `.crbl` into a temporary directory with `tar` and
    inspect its contents. Keep the supplied archive unchanged.
-6. Save the report to `./reports/<pack_id>-<date>.md`. Create `reports/` if
-   needed. Clean up only the temporary extraction directory created for
+6. Save the report to `./reports/<pack_id>-<date>.md`. Use the Pack ID only
+   if it matches `^[a-z0-9-]+$`; otherwise name the file
+   `invalid-pack-id-<date>.md` and report the ID as a finding. Create
+   `reports/` if needed. Clean up only the temporary extraction directory created for
    this review.
 
 ## Report Format

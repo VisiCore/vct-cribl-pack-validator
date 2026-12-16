@@ -8,7 +8,8 @@ description: >-
 # VisiCore Cribl Pack Rules
 
 Use the [generic Cribl skill](../cribl/SKILL.md) for product guidance. This
-skill contains only VisiCore pack rules.
+skill contains only VisiCore pack rules. VisiCore Packs follow Cribl's Pack
+Review Checklist except where a rule below states a difference.
 
 ## Rules
 
