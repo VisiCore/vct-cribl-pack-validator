@@ -1,17 +1,14 @@
 # Glossary
 
-**Source / input:** Cribl's UI calls a collector a Source. Pack configuration
-stores it in `inputs` and identifies it by an input ID.
+Use the official [Edge `inputs.yml` schema][schema], [Routes guide][routes],
+and [Pack variable plan][variables] for full product behavior.
 
-**`datatype` / `data_type`:** The Source metadata key is `datatype`. The Cribl
-pack field is not named `data_type`.
+- **Source / input:** Cribl’s UI calls a collector configuration a Source;
+  serialized Pack configuration stores it under `inputs` ([schema][schema]).
+- **`metadata.datatype` / `data_type`:** A Source metadata entry named
+  `datatype` creates the `datatype` event field; `data_type` is a legacy name,
+  not an alias ([schema][schema], [Routes][routes]).
 
-**Pack variable / environment variable / secret:** A Pack variable is owned by
-the Pack. An environment variable belongs to the host or process. A secret
-holds sensitive authentication material.
-
-**Edge / Stream:** Edge collects data on nodes. Stream processes and routes
-data in a centralized deployment.
-
-**Pack / app:** A Pack bundles Cribl configuration for reuse. A Claude Code
-plugin is a separate wrapper that distributes these skills.
+[schema]: https://docs.cribl.io/edge/4.20/inputsyml/
+[routes]: https://docs.cribl.io/edge/4.20/routes/
+[variables]: https://docs.cribl.io/edge/4.20/pack-config-management-plan/
