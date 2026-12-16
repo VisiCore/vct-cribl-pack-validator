@@ -1,0 +1,13 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "vct-cribl",
+  "owner": {
+    "name": "VisiCore"
+  },
+  "plugins": [
+    {
+      "name": "visicore-cribl",
+      "source": "./"
+    }
+  ]
+}
