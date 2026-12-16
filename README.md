@@ -1,31 +1,59 @@
 # VCT Cribl Pack Validator
 
-This repository is the single home for VisiCore Cribl pack rules and the
-`vct-cribl` Claude Code marketplace. Its `visicore-cribl` plugin provides a
-group skill for pack development and a validator skill for `.crbl` reviews.
+This repository distributes three Claude Code skills:
+
+- `cribl` links to generic Cribl guidance and official product documentation.
+- `visicore-cribl-packs` contains only VisiCore pack rules.
+- `validate-pack` checks VisiCore packs against Cribl’s current checklist and
+  the VisiCore rules.
+
+Keep generic Cribl guidance in `cribl` and VisiCore rules in
+`visicore-cribl-packs`.
 
 ## Install
 
-Use the two project settings keys in the [Cribl group skill](skills/cribl/SKILL.md#installing-the-plugin)
-to register the marketplace and enable its plugin. They do not install the
-plugin. After the project marketplace is registered, run
-`claude plugin install visicore-cribl@vct-cribl` once per user. The GitHub
-source is private and requires authorized access. Claude Code reads the plugin
-entry from [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json).
+Register the marketplace and enable the plugin in Claude Code settings:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "vct-cribl": {
+      "source": {
+        "source": "github",
+        "repo": "VisiCore/vct-cribl-pack-validator"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "visicore-cribl@vct-cribl": true
+  }
+}
+```
+
+Then install the plugin once per user:
+
+```sh
+claude plugin install visicore-cribl@vct-cribl
+```
+
+See the [Claude Code settings reference][settings] and [marketplace
+guide][marketplace]. The GitHub source is private and requires authorized
+access.
 
 ## Use
 
-Ask Claude Code to use the `cribl` skill when creating, testing, releasing, or
-deploying a pack. In plugin mode, invoke the validator with
-`/visicore-cribl:validate-pack <path-to-crbl>`. The
-[validator skill](skills/validate-pack/SKILL.md) defines the review workflow
-and report format.
+Use the [generic Cribl skill](skills/cribl/SKILL.md) for official Cribl
+guidance. Use the [VisiCore pack rules](skills/visicore-cribl-packs/SKILL.md)
+for local requirements. In plugin mode, invoke the validator with
+`/visicore-cribl:validate-pack <path-to-crbl>`.
 
-Legacy `.claude/skills` directory discovery continues to provide
-`/validate-pack`; that path remains a compatibility symlink to the canonical
-plugin skill.
+Legacy `.claude/skills` discovery continues to provide `/validate-pack`; it
+remains a compatibility symlink to the canonical skill.
 
 ## Repository Guidance
 
-The [group skill](skills/cribl/SKILL.md) links to the authoritative pack rules
-and references. Keep each rule in one home and link to it from other documents.
+See [AGENTS.md](AGENTS.md) for repository structure and the rule that generic
+Cribl guidance and VisiCore-specific rules live in separate skills.
+
+[settings]: https://code.claude.com/docs/en/settings-reference
+[marketplace]: https://code.claude.com/docs/en/plugins/create-marketplace
