@@ -8,11 +8,14 @@ must mask set `vct_hash_salt` and enable the group.
 **VisiCore addition:** Every pipeline carrying identity must include a
 disabled hash group using `C.Mask.sha256` and the Pack variable
 `C.vars.vct_hash_salt`. Operators set the salt before enabling the group.
+Without a salt, the group redacts the value instead of hashing it.
 
 ```text
 username == null
   ? username
-  : C.Mask.sha256(String(username) + (C.vars.vct_hash_salt ?? ''))
+  : !C.vars.vct_hash_salt
+    ? 'REDACTED'
+    : C.Mask.sha256(String(username) + C.vars.vct_hash_salt)
 ```
 
 **VisiCore addition:** Cover direct and nested identity fields, plus identity

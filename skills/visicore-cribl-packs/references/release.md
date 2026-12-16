@@ -1,6 +1,6 @@
 # Pack Releases
 
-**VisiCore addition:** New Packs start at `0.1.0`; preserve the existing
+**VisiCore addition:** New internal Packs start at `0.1.0`; preserve the existing
 version line when updating a Pack.
 
 **VisiCore addition:** The `package.json` version on `main` drives the

@@ -13,12 +13,15 @@ check every rule in the [VisiCore pack rules][profile].
 
 ## Review Workflow
 
-1. If a source repository is available, run its commands at the root, in
-   order: `make test`, `python3 -m pytest`, and `scripts/build-pack.sh`.
-   Record each result. If only an exported `.crbl` is available, mark
-   repository commands as not run and continue with the artifact.
+1. If a trusted source repository is available, run its commands at the
+   root, in order, in an environment without credentials: `make test`,
+   `python3 -m pytest`, and `scripts/build-pack.sh`. Record each result.
+   For an untrusted repository or an exported `.crbl`, mark repository
+   commands as not run and continue with the artifact.
 2. Read Cribl’s current [Pack Review Checklist][checklist] at review time
    and evaluate every item. Do not copy checklist items into this skill.
+   For internal Git-deployed Packs, mark Dispensary-only items, such as the
+   Pack ID prefix, as not applicable.
 3. Check every rule in the [VisiCore pack rules][profile] and its references.
 4. Inventory Sources, Destinations, Routes, Pipelines, functions, lookups,
    and sample data.
