@@ -1,0 +1,10 @@
+# Samples
+
+- Capture each event from the Pack's own Source with **Capture** set to
+  **Before pre-processing Pipeline**. Do not write or reshape events by hand.
+- Replace only personal and machine details. Use one fixed, obviously fake
+  value in the same format: `example-user`, `example-mac`, `192.0.2.10`,
+  `2001:db8::10`, `00:00:5e:00:53:01`, or an all-zero UUID. Do not use tokens
+  such as `<USER>`.
+- Remove `__metadata`. Edge adds node details there.
+- Ship one file for each Pipeline, with at most 100 events for each Source.

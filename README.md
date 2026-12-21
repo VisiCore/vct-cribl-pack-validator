@@ -22,10 +22,10 @@ Validates Cribl packs against the official pack standards published by Cribl:
 Coverage areas:
 
 - **Naming & ID conventions** — pack IDs, pipeline names, route names
-- **Routing configuration** — `__group` vs `input_id`, `datatype` fields
+- **Routing configuration** — filters, `__group` output
 - **Source & destination review** — hardcoded paths, duplicate destinations
 - **Pipeline & function audit** — ordering, redundancy, risky logic
-- **PII & security check** — mask coverage, credential hygiene
+- **PII & security check** — fake values in sample events, credential hygiene
 - **Test coverage gap analysis** — what tests exist and what's missing
 
 ---
@@ -104,8 +104,8 @@ Reports are saved to `./reports/<pack_id>-<date>.md` and look like this:
 ...
 
 ## Required Changes — Blocking (1)
-- Routing uses input_id: Route 'to-splunk' filters on __inputId.
-  Change to __group to prevent breaks on source rename.
+- Routing uses __inputId: Route 'to-splunk' filters on a source ID.
+  Filter on a field that the source sets, so a rename does not break it.
 
 ## Test Coverage
 ...
@@ -121,13 +121,12 @@ Reports are saved to `./reports/<pack_id>-<date>.md` and look like this:
 
 | Standard | Rule |
 |---|---|
-| Pack ID format | `cc-edge-<source>-io` for edge packs, `cc-stream-<source>-io` for stream packs |
+| Pack ID | Starts with `cc-` for the Cribl Packs Dispensary |
 | Pipeline naming | Never `main` — always descriptive |
-| Routing field | Always `__group`, never `input_id` |
-| Source metadata | `datatype` field required on all sources |
+| Routing | Output `__group`; never filter on a hardcoded `__inputId` |
 | Destinations | Prefer global destinations (post March 2026) |
-| File paths | Always environment variables, never hardcoded |
-| PII | Must be masked before any destination |
+| File paths | Changeable through a variable, with a working default |
+| PII | None in sample events; use obviously fake values in the same format |
 
 ---
 

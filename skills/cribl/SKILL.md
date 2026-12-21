@@ -10,7 +10,7 @@ description: >-
 - Use when reviewing or publishing a Pack:
   [Packs Publication Standards and Pack Review Checklist][standards].
 - Use when checking Edge input configuration:
-  [Edge 4.20 `inputs.yml` schema][inputs].
+  [Edge `inputs.yml` schema][inputs].
 - Use when configuring Apple Unified Logs:
   [Apple Unified Logs Source][apple] (Edge Nodes running macOS only) and
   [Install Cribl Edge on macOS][macos].
@@ -18,8 +18,8 @@ description: >-
 - Use when configuring Exec: [Exec Source][exec].
 - Use when writing masking expressions: [C.Mask expressions][mask].
 - Use when planning Pack variables: [Pack configuration plan][variables].
-- Use when configuring Routes: [Edge 4.20 Routes][routes].
-- Use when configuring Pipelines: [Edge 4.20 Pipelines][pipelines].
+- Use when configuring Routes: [Edge Routes][routes].
+- Use when configuring Pipelines: [Edge Pipelines][pipelines].
 - Use when managing Git-backed Packs: [external Git guide][git] and
   [deployment examples](references/deployment-gitops.md).
 - Use when clarifying Cribl terms: [glossary](references/glossary.md).

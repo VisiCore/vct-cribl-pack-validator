@@ -11,7 +11,7 @@ vct-cribl-pack-validator/
 ├── skills/
 │   ├── cribl/                  ← generic Cribl guidance and official links
 │   ├── visicore-cribl-packs/   ← VisiCore-only pack rules
-│   └── validate-pack/          ← validator scoped to VisiCore packs
+│   └── validate-pack/          ← validator for any Cribl pack
 ├── .claude/skills/             ← legacy validation skill path
 ├── AGENTS.md                   ← repository guidance
 └── README.md                   ← user-facing docs
