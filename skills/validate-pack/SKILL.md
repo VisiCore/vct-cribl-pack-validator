@@ -108,7 +108,7 @@ For each pipeline and function:
 Check for presence of:
 - [ ] `README.md` or `DESCRIPTION.md` in pack
 - [ ] Sample events in `data/samples/`, as the source collects them, before any pipeline
-- [ ] `minLogStreamVersion` in `package.json` is the oldest version that passes the pack's tests
+- [ ] `minLogStreamVersion` in `package.json` is the oldest version that passes the pack's tests; the README points to it instead of repeating a number
 - [ ] Any existing test definitions
 
 If sample events exist in `data/samples/`, run them through the pipeline logic and validate expected output.
