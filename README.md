@@ -2,9 +2,10 @@
 
 AI-powered Cribl pack review and validation using Claude Code. Point it at a `.crbl` file, get a structured review report back.
 
-The repo ships one Claude Code plugin, `visicore-cribl`, with three skills:
+The repo ships one Claude Code plugin, `visicore-cribl`, with these skills:
 
 - `validate-pack` — the pack review below
+- `validate-app` — app review against Cribl's guides
 - `visicore-cribl-packs` — VisiCore pack rules (naming, routing, releases, testing)
 - `cribl` — generic Cribl guidance and official documentation links
 
@@ -126,7 +127,7 @@ Reports are saved to `./reports/<pack_id>-<date>.md` and look like this:
 | Routing | Output `__group`; never filter on a hardcoded `__inputId` |
 | Destinations | Prefer global destinations (post March 2026) |
 | File paths | Changeable through a variable, with a working default |
-| PII | None in sample events; use obviously fake values in the same format |
+| PII | None in sample events; use obviously fake values in the same format, or public samples as-is |
 
 ---
 
@@ -138,6 +139,7 @@ vct-cribl-pack-validator/
 ├── skills/
 │   ├── validate-pack/
 │   │   └── SKILL.md   ← validation checks (single source of truth)
+│   ├── validate-app/          ← app review
 │   ├── visicore-cribl-packs/  ← VisiCore pack rules
 │   └── cribl/                 ← generic Cribl guidance
 ├── CLAUDE.md              ← repo context (no validation logic)
