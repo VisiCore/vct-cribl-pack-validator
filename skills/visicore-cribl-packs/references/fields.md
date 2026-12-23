@@ -3,15 +3,15 @@
 | Field | Rule |
 |---|---|
 | `datatype` | Required. A Pack variable that Sources set and Routes filter on. |
-| `sourcetype` | Splunk only, off by default. A copy of `datatype`. |
+| `sourcetype` | Splunk only, off by default. `sourcetype` = `datatype` by default; to override it, change the `datatype` variable. |
 | `index` | Splunk only, off by default. A Pack variable. |
 | `metadata.version` | The OCSF version, when the Pack adds OCSF fields. |
 
-Name the variables `vct_datatype_<name>` and `vct_index_<name>`. To use another
-name for their events, people change the `datatype` variable, not `sourcetype`.
+Name the variables `vct_datatype_<name>` and `vct_index_<name>`. When people
+change a `datatype` variable, the Routes and `sourcetype` follow.
 
-Keep anything that serves one Destination off by default. For Splunk, use one
-Eval Function that sets `sourcetype` and `index`, with the filter
+Leave destination-specific formatting off by default. For Splunk, use one Eval
+Function that sets `sourcetype` and `index`, with the filter
 `C.vars.vct_enable_splunk_fields`. That variable is `false` by default.
 
 Some Sources put fields beside `_raw`. Apple Unified Logs does this. End

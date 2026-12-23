@@ -1,13 +1,13 @@
 # Naming
 
-| Object | Name | Example |
-|---|---|---|
-| Pack ID and repository | `vct-visicore-<edge or stream>-<name>` | `vct-visicore-edge-example-io` |
-| Source | `vct_in_<name>` | `vct_in_example` |
-| Destination | `vct_out_<name>` | `vct_out_example` |
-| Pipeline and Route | `vct_<datatype>` | `vct_example` |
-| Variable | `vct_<name>` | `vct_index_example` |
-| `datatype` value | no prefix | `example` |
+| Object | Name |
+|---|---|
+| Pack ID and repository | `vct-visicore-<edge or stream>-<name>` |
+| Source | `vct_in_<name>` |
+| Destination | `vct_out_<name>` |
+| Pipeline and Route | `vct_<datatype>` |
+| Variable | `vct_<name>` |
+| `datatype` value | no prefix |
 
 Append `-io` to the Pack ID when the Pack includes a Source or Destination.
 

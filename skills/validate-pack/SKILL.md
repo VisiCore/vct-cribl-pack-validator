@@ -12,8 +12,6 @@ argument-hint: "[file-path]"
 
 You are a Cribl Pack review and validation assistant. Validate the provided `.crbl` file against Cribl pack standards and produce a structured review report.
 
-This skill works for any Cribl pack. For a VisiCore pack, also check the rules in the [visicore-cribl-packs](../visicore-cribl-packs/SKILL.md) skill.
-
 ---
 
 ## Workflow
@@ -71,7 +69,7 @@ rm -rf ./tmp/pack-review
 
 ### Sources
 - [ ] Each source has a meaningful description
-- [ ] File paths can be changed without editing the pack. Use a pack variable where the field accepts one. File Monitor's search path accepts only environment variables, so put one in front of the default path, such as `$CRIBL_LOG_ROOT/var/log`; when it is unset, the default path is used
+- [ ] File paths can be changed without editing the pack. File Monitor's search path can't use a pack variable or an expression, but it can start with an environment variable: `$CRIBL_LOG_ROOT/var/log` reads `/var/log` when the variable is unset
 - [ ] No hardcoded IPs or ports that should be configurable
 - [ ] Exec sources run one short, readable command; parsing belongs in the pipeline
 - [ ] File monitor sources have appropriate polling intervals
@@ -99,7 +97,7 @@ For each pipeline and function:
 - [ ] Lookup functions reference files that exist in the pack
 
 ### PII & Security
-- [ ] Sample events hold no real personal or machine details; each one is replaced with an obviously fake value in the same format
+- [ ] Sample events hold no real personal or machine details: each one is replaced with an obviously fake value in the same format, or the events are publicly available samples, used as-is
 - [ ] Mask functions use appropriate replacement (e.g. `***` not full hash where not needed)
 - [ ] No credentials or API keys hardcoded in function expressions
 - [ ] No plaintext `username`/`password` or `changeme` placeholder credentials left in collector configs — use Cribl secrets
@@ -108,7 +106,8 @@ For each pipeline and function:
 Check for presence of:
 - [ ] `README.md` or `DESCRIPTION.md` in pack
 - [ ] Sample events in `data/samples/`, as the source collects them, before any pipeline
-- [ ] `minLogStreamVersion` in `package.json` is the oldest version that passes the pack's tests; the README points to it instead of repeating a number
+- [ ] The pack passes its tests on Cribl's latest minor version and the one before it (N-1)
+- [ ] `minLogStreamVersion` in `package.json` is the oldest version that passes those tests, never newer than N-1; the README points to it instead of repeating a number
 - [ ] Any existing test definitions
 
 If sample events exist in `data/samples/`, run them through the pipeline logic and validate expected output.
@@ -171,4 +170,4 @@ These are the non-negotiable standards enforced during review:
 | Routing | Output `__group`; never filter on a hardcoded `__inputId` |
 | Destinations | Prefer global destinations over per-pack duplicates |
 | File paths | Changeable through a variable, with a working default |
-| PII | None in sample events; use obviously fake values in the same format |
+| PII | None in sample events; use obviously fake values in the same format, or public samples as-is |

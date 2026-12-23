@@ -12,7 +12,8 @@ Start a new Pack from the
 
 Use the [generic Cribl skill](../cribl/SKILL.md) for product guidance, and
 Cribl's [Pack Review Checklist](https://docs.cribl.io/edge/packs-standards/)
-for pack standards.
+for pack standards. Check a finished Pack with
+[validate-pack](../validate-pack/SKILL.md) and the rules below.
 
 |Reference|Use it for|
 |---|---|
