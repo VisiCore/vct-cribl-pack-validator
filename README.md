@@ -2,9 +2,10 @@
 
 AI-powered Cribl pack review and validation using Claude Code. Point it at a `.crbl` file, get a structured review report back.
 
-The repo ships one Claude Code plugin, `visicore-cribl`, with three skills:
+The repo ships one Claude Code plugin, `visicore-cribl`, with these skills:
 
 - `validate-pack` — the pack review below
+- `validate-app` — app review against Cribl's guides
 - `visicore-cribl-packs` — VisiCore pack rules (naming, routing, releases, testing)
 - `cribl` — generic Cribl guidance and official documentation links
 
@@ -22,10 +23,10 @@ Validates Cribl packs against the official pack standards published by Cribl:
 Coverage areas:
 
 - **Naming & ID conventions** — pack IDs, pipeline names, route names
-- **Routing configuration** — `__group` vs `input_id`, `datatype` fields
+- **Routing configuration** — filters, `__group` output
 - **Source & destination review** — hardcoded paths, duplicate destinations
 - **Pipeline & function audit** — ordering, redundancy, risky logic
-- **PII & security check** — mask coverage, credential hygiene
+- **PII & security check** — fake values in sample events, credential hygiene
 - **Test coverage gap analysis** — what tests exist and what's missing
 
 ---
@@ -51,15 +52,15 @@ To use the skills from **any directory**, add the marketplace and plugin to your
 ```json
 {
   "extraKnownMarketplaces": {
-    "vct-cribl": {
+    "visicore-cribl": {
       "source": { "source": "github", "repo": "VisiCore/vct-cribl-pack-validator" }
     }
   },
-  "enabledPlugins": { "visicore-cribl@vct-cribl": true }
+  "enabledPlugins": { "visicore-cribl@visicore-cribl": true }
 }
 ```
 
-Or install it once per user: `claude plugin install visicore-cribl@vct-cribl`.
+Or install it once per user: `claude plugin install visicore-cribl@visicore-cribl`.
 
 ---
 
@@ -85,7 +86,7 @@ Reports are saved to `./reports/<pack_id>-<date>.md` and look like this:
 ```text
 ════════════════════════════════════════════
   CRIBL PACK REVIEW REPORT
-  Pack: cc-edge-http-collector-io
+  Pack: vct-visicore-edge-http-collector-io
   File: example-http-collector.crbl
   Date: 2026-03-05
 ════════════════════════════════════════════
@@ -104,8 +105,8 @@ Reports are saved to `./reports/<pack_id>-<date>.md` and look like this:
 ...
 
 ## Required Changes — Blocking (1)
-- Routing uses input_id: Route 'to-splunk' filters on __inputId.
-  Change to __group to prevent breaks on source rename.
+- Routing uses __inputId: Route 'to-splunk' filters on a source ID.
+  Filter on a field that the source sets, so a rename does not break it.
 
 ## Test Coverage
 ...
@@ -121,13 +122,12 @@ Reports are saved to `./reports/<pack_id>-<date>.md` and look like this:
 
 | Standard | Rule |
 |---|---|
-| Pack ID format | `cc-edge-<source>-io` for edge packs, `cc-stream-<source>-io` for stream packs |
+| Pack ID | Unique, lowercase, with hyphens |
 | Pipeline naming | Never `main` — always descriptive |
-| Routing field | Always `__group`, never `input_id` |
-| Source metadata | `datatype` field required on all sources |
+| Routing | Output `__group`; never filter on a hardcoded `__inputId` |
 | Destinations | Prefer global destinations (post March 2026) |
-| File paths | Always environment variables, never hardcoded |
-| PII | Must be masked before any destination |
+| File paths | Changeable through a variable, with a working default |
+| PII | None in sample events; use obviously fake values in the same format, or public samples as-is |
 
 ---
 
@@ -139,6 +139,7 @@ vct-cribl-pack-validator/
 ├── skills/
 │   ├── validate-pack/
 │   │   └── SKILL.md   ← validation checks (single source of truth)
+│   ├── validate-app/          ← app review
 │   ├── visicore-cribl-packs/  ← VisiCore pack rules
 │   └── cribl/                 ← generic Cribl guidance
 ├── CLAUDE.md              ← repo context (no validation logic)
