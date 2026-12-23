@@ -1,6 +1,6 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "vct-cribl",
+  "name": "visicore-cribl",
   "description": "Cribl guidance, VisiCore pack rules, and validation for packs and apps.",
   "owner": {
     "name": "VisiCore"

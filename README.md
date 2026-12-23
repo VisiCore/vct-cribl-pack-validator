@@ -52,15 +52,15 @@ To use the skills from **any directory**, add the marketplace and plugin to your
 ```json
 {
   "extraKnownMarketplaces": {
-    "vct-cribl": {
+    "visicore-cribl": {
       "source": { "source": "github", "repo": "VisiCore/vct-cribl-pack-validator" }
     }
   },
-  "enabledPlugins": { "visicore-cribl@vct-cribl": true }
+  "enabledPlugins": { "visicore-cribl@visicore-cribl": true }
 }
 ```
 
-Or install it once per user: `claude plugin install visicore-cribl@vct-cribl`.
+Or install it once per user: `claude plugin install visicore-cribl@visicore-cribl`.
 
 ---
 
@@ -86,7 +86,7 @@ Reports are saved to `./reports/<pack_id>-<date>.md` and look like this:
 ```text
 ════════════════════════════════════════════
   CRIBL PACK REVIEW REPORT
-  Pack: cc-edge-http-collector-io
+  Pack: vct-visicore-edge-http-collector-io
   File: example-http-collector.crbl
   Date: 2026-03-05
 ════════════════════════════════════════════
@@ -122,7 +122,7 @@ Reports are saved to `./reports/<pack_id>-<date>.md` and look like this:
 
 | Standard | Rule |
 |---|---|
-| Pack ID | Starts with `cc-` for the Cribl Packs Dispensary |
+| Pack ID | Unique, lowercase, with hyphens |
 | Pipeline naming | Never `main` — always descriptive |
 | Routing | Output `__group`; never filter on a hardcoded `__inputId` |
 | Destinations | Prefer global destinations (post March 2026) |

@@ -11,9 +11,6 @@ description: >-
   [Packs Publication Standards and Pack Review Checklist][standards].
 - Use when checking Edge input configuration:
   [Edge `inputs.yml` schema][inputs].
-- Use when configuring Apple Unified Logs:
-  [Apple Unified Logs Source][apple] (Edge Nodes running macOS only) and
-  [Install Cribl Edge on macOS][macos].
 - Use when configuring File Monitor: [File Monitor Source][file-monitor].
 - Use when configuring Exec: [Exec Source][exec].
 - Use when writing masking expressions: [C.Mask expressions][mask].
@@ -26,8 +23,6 @@ description: >-
 
 [standards]: https://docs.cribl.io/edge/packs-standards/
 [inputs]: https://docs.cribl.io/edge/inputsyml/
-[apple]: https://docs.cribl.io/edge/sources-apple-unified-logs/
-[macos]: https://docs.cribl.io/edge/deploy-macos/
 [file-monitor]: https://docs.cribl.io/edge/sources-file-monitor/
 [exec]: https://docs.cribl.io/edge/sources-exec/
 [mask]: https://docs.cribl.io/edge/expressions-mask/

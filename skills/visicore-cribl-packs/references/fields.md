@@ -14,7 +14,6 @@ Leave destination-specific formatting off by default. For Splunk, use one Eval
 Function that sets `sourcetype` and `index`, with the filter
 `C.vars.vct_enable_splunk_fields`. That variable is `false` by default.
 
-Some Sources put fields beside `_raw`. Apple Unified Logs does this. End
-those Pipelines with a Serialize Function that writes every field into
+Some Sources put fields beside `_raw`. End those Pipelines with a Serialize Function that writes every field into
 `_raw` as JSON, then an Eval that removes the top-level copies. Destinations
 that send only `_raw` then lose nothing.

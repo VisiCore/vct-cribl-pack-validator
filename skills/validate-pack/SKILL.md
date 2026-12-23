@@ -54,7 +54,7 @@ rm -rf ./tmp/pack-review
 ## Validation Checks
 
 ### Naming & ID Conventions
-- [ ] A pack for the Cribl Packs Dispensary has an ID that starts with `cc-`; Cribl rejects any other community ID
+- [ ] The pack ID is unique, lowercase, and uses hyphens
 - [ ] `tags.useCase` in `package.json` lists every use case that applies: `reduction`, `routing`, `filtering`, `enrichment`, `aggregation`
 - [ ] No pipeline is named `main` — all pipelines must have descriptive names
 - [ ] Route names are descriptive (not `route1`, `new_route`, etc.)
@@ -87,18 +87,21 @@ rm -rf ./tmp/pack-review
 
 ### Pipelines & Functions
 For each pipeline and function:
+- [ ] Every pipeline starts with a Comment function that sums up the whole pipeline
+- [ ] Long pipelines and route tables use groups, and each function group starts with a Comment; a handful of items needs no groups
+- [ ] Expressions don't use optional chaining (`?.`), because Cribl can't read it
 - [ ] Functions are ordered logically (parse -> enrich -> mask -> route)
 - [ ] No redundant or no-op functions
 - [ ] Eval functions don't use overly broad logic or dangerous JS
 - [ ] Built-in functions do the work; no Code function
 - [ ] Drop functions have explicit, tight filter conditions (not dropping too broadly)
 - [ ] Serialize functions output the correct format for downstream destination
-- [ ] Fields that a source puts beside `_raw` (such as Apple Unified Logs) are serialized into `_raw`, because some destinations send only `_raw`
+- [ ] Fields that a source puts beside `_raw` are serialized into `_raw`, because some destinations send only `_raw`
 - [ ] Regex Extract patterns are valid and non-catastrophic (no ReDoS risk)
 - [ ] Lookup functions reference files that exist in the pack
 
 ### PII & Security
-- [ ] Sample events hold no real personal or machine details: each one is replaced with an obviously fake value in the same format, or the events are publicly available samples, used as-is
+- [ ] Sample events hold no real personal or machine details, including every serial number: each one is replaced with an obviously fake value in the same format, or the events are publicly available samples, used as-is
 - [ ] Mask functions use appropriate replacement (e.g. `***` not full hash where not needed)
 - [ ] No credentials or API keys hardcoded in function expressions
 - [ ] No plaintext `username`/`password` or `changeme` placeholder credentials left in collector configs — use Cribl secrets
@@ -107,6 +110,7 @@ For each pipeline and function:
 Check for presence of:
 - [ ] `README.md` or `DESCRIPTION.md` in pack
 - [ ] Sample events in `data/samples/`, as the source collects them, before any pipeline
+- [ ] Each pipeline has at least 20 sample events
 - [ ] The pack passes its tests on Cribl's latest minor version and the one before it (N-1)
 - [ ] `minLogStreamVersion` in `package.json` is the oldest version that passes those tests, never newer than N-1; the README points to it instead of repeating a number
 - [ ] Any existing test definitions
@@ -166,7 +170,7 @@ These are the non-negotiable standards enforced during review:
 
 | Standard | Rule |
 |---|---|
-| Pack ID | Starts with `cc-` for the Cribl Packs Dispensary |
+| Pack ID | Unique, lowercase, with hyphens |
 | Pipeline naming | Never `main` — always descriptive |
 | Routing | Output `__group`; never filter on a hardcoded `__inputId` |
 | Destinations | Prefer global destinations over per-pack duplicates |
