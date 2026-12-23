@@ -55,6 +55,7 @@ rm -rf ./tmp/pack-review
 
 ### Naming & ID Conventions
 - [ ] A pack for the Cribl Packs Dispensary has an ID that starts with `cc-`; Cribl rejects any other community ID
+- [ ] `tags.useCase` in `package.json` lists every use case that applies: `reduction`, `routing`, `filtering`, `enrichment`, `aggregation`
 - [ ] No pipeline is named `main` — all pipelines must have descriptive names
 - [ ] Route names are descriptive (not `route1`, `new_route`, etc.)
 - [ ] Source and destination IDs are descriptive and follow one style
