@@ -1,7 +1,7 @@
 # Naming
 
 | Object | Name |
-|---|---|
+| --- | --- |
 | Pack ID and repository | `vct-visicore-<edge or stream>-<name>` |
 | App ID and repository | `vct-visicore-<name>` |
 | Source | `vct_in_<name>` |

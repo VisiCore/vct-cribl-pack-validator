@@ -7,8 +7,8 @@ description: >-
 
 # Cribl Pack Guidance
 
-- Use when reviewing or publishing a Pack:
-  [Packs Publication Standards and Pack Review Checklist][standards].
+- Use when building, reviewing, or publishing a Pack:
+  [cribl-pack-standards](../cribl-pack-standards/SKILL.md).
 - Use when checking Edge input configuration:
   [Edge `inputs.yml` schema][inputs].
 - Use when configuring File Monitor: [File Monitor Source][file-monitor].
@@ -21,7 +21,6 @@ description: >-
   [deployment examples](references/deployment-gitops.md).
 - Use when clarifying Cribl terms: [glossary](references/glossary.md).
 
-[standards]: https://docs.cribl.io/edge/packs-standards/
 [inputs]: https://docs.cribl.io/edge/inputsyml/
 [file-monitor]: https://docs.cribl.io/edge/sources-file-monitor/
 [exec]: https://docs.cribl.io/edge/sources-exec/

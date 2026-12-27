@@ -3,18 +3,19 @@
 Each Source adds a `datatype` field to its events through its `metadata`
 setting. Its value comes from a Pack variable. Routes compare the field with
 that variable and send events to `output: __group` with
-`targetContext: group`. See Cribl's [Pack Review Checklist][checklist]
-for Route and Pipeline requirements.
+`targetContext: group`.
 
-Leave Destinations out of a Pack unless it needs one. Each user has their own.
+Ship every Source and every Collector schedule turned off.
 
-Start every Pipeline with a Comment Function that sums up the whole Pipeline.
-When a Pipeline or Route table is long, put related items in groups and start
-each Function group with a Comment. A handful of items needs no groups.
+A Pack with Sources has no Destination. Its README gives the filter that catches
+the Pack's events, as in the [template's README][readme]:
+`__packsource=='<pack_id>'`.
 
-Cribl can lose events that leave a Pack this way while the Destination is down.
-In the README, tell users to turn on a [persistent queue][queue] in their
-Destination and to set its **Mode** to **Always On**.
+Every Source sets this hidden field to the Pack ID from `package.json`. Cribl's
+own Packs set the same field. It stays the same when someone installs the Pack
+under another name, while Cribl's built-in `__srcPack` changes with that name.
 
-[checklist]: https://docs.cribl.io/edge/packs-standards/
-[queue]: https://docs.cribl.io/edge/persistent-queues-destinations/
+Sending events to the Worker Group's Routes needs Cribl 4.17.0, so set
+`minLogStreamVersion` to at least that.
+
+[readme]: https://github.com/VisiCore/vct-visicore-pack-template/blob/main/README.md
