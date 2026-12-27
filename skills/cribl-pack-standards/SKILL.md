@@ -69,11 +69,12 @@ and [Palo Alto Networks Traffic][palo-alto] for Search.
 - [ ] Only regular files and folders. No symbolic links.
 - [ ] Pack ID: unique, lowercase, with hyphens, without the word "pack".
 - [ ] Display name: readable, with spaces and the vendor's own spelling, without
-      the Pack ID's prefix.
+      `cc-` or `cribl-`.
 - [ ] Version: SemVer, `0.1.0` or higher. Beta quality is `0.9.0`.
 - [ ] Description: one or two sentences that say why to use the Pack.
 - [ ] Author: a name, a company, or `Name - Company`.
-- [ ] Data types and use cases: all that apply.
+- [ ] Data types and use cases: all that apply. Count what the Pack does, not
+      what the vendor's API does before it.
 - [ ] Tags and a logo: optional, but recommended.
 
 ### README

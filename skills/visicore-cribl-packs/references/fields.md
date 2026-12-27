@@ -14,7 +14,10 @@ Leave destination-specific formatting off by default. For Splunk, use one Eval
 Function that sets `sourcetype` and `index`, with the filter
 `C.vars.vct_enable_splunk_fields`. That variable is `false` by default.
 
-Some Sources put data fields beside `_raw`. `_time`, `datatype`, and the Splunk
-fields don't count. End those Pipelines with a Serialize Function that writes every field into
+Some Sources put data fields beside `_raw`. `_time`, `datatype`, `host`,
+`source`, and the Splunk fields don't count. End those Pipelines with a Serialize Function that writes every field into
 `_raw` as JSON, then an Eval that removes the top-level copies. Destinations
-that send only `_raw` then lose nothing.
+that send only `_raw` then lose nothing. Events without `_raw` don't need this:
+Splunk HEC then [sends every field as JSON][hec].
+
+[hec]: https://docs.cribl.io/stream/destinations-splunk-hec/#event-format

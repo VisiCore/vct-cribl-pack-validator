@@ -110,7 +110,8 @@ For each pipeline and function:
 - [ ] Built-in functions do the work; no Code function
 - [ ] Drop functions have explicit, tight filter conditions (not dropping too broadly)
 - [ ] Serialize functions output the correct format for downstream destination
-- [ ] Fields that a source puts beside `_raw` are serialized into `_raw`, because some destinations send only `_raw`
+- [ ] Fields that a source puts beside `_raw` are serialized into `_raw`, because some destinations send only `_raw`.
+      Events without `_raw`, and the fields `host` and `source`, don't need it
 - [ ] Regex Extract patterns are valid and non-catastrophic (no ReDoS risk)
 - [ ] Lookup functions reference files that exist in the pack
 
