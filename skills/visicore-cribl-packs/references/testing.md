@@ -1,13 +1,10 @@
 # Testing
 
-When a source repository is available, run these commands from its root in
-order, and record any that are unavailable or fail:
+Test the exported `.crbl` file the way Cribl does in its
+[Pack Review Checklist][standards]:
 
-1. `make test`
-2. `python3 -m pytest`
-3. `scripts/build-pack.sh`
+1. Import it into a clean Cribl environment.
+2. Run each sample file through its Pipeline and check the result.
+3. Turn on each Source you can, and check the events in **Live Data**.
 
-The [shared workflows][workflow] define the Cribl versions and runners CI
-tests against.
-
-[workflow]: https://github.com/jpe-cribl/.github
+[standards]: https://docs.cribl.io/edge/packs-standards/

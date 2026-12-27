@@ -1,7 +1,7 @@
 # Cribl Pack Validator — Repo Maintenance
 
-This repository hosts the VisiCore Cribl plugin and three separate skills.
-Generic Cribl guidance and VisiCore pack rules must never share a skill.
+This repository hosts the VisiCore Cribl plugin and its skills. Generic
+Cribl guidance and VisiCore pack rules must never share a skill.
 
 ## Repo Structure
 
@@ -11,7 +11,8 @@ vct-cribl-pack-validator/
 ├── skills/
 │   ├── cribl/                  ← generic Cribl guidance and official links
 │   ├── visicore-cribl-packs/   ← VisiCore-only pack rules
-│   └── validate-pack/          ← validator scoped to VisiCore packs
+│   ├── validate-app/           ← app validator
+│   └── validate-pack/          ← pack validator
 ├── .claude/skills/             ← legacy validation skill path
 ├── AGENTS.md                   ← repository guidance
 └── README.md                   ← user-facing docs
@@ -20,9 +21,9 @@ vct-cribl-pack-validator/
 ## Editing Rules
 
 - Put generic Cribl guidance and official product links in `skills/cribl/`.
-- Put VisiCore pack rules in `skills/visicore-cribl-packs/`.
-- `skills/validate-pack/SKILL.md` holds every validation check and works for
-  any Cribl pack. Keep VisiCore rules out of it.
+- Put VisiCore pack rules in `skills/visicore-cribl-packs/`. No other skill
+  mentions VisiCore.
+- `skills/validate-pack/SKILL.md` holds every pack validation check.
 - The old `.claude/skills/validate-pack/SKILL.md` path remains a compatibility
   symlink to the canonical validator skill.
 

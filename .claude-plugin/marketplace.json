@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "vct-cribl",
-  "description": "Three skills: generic Cribl guidance (cribl), VisiCore-only pack rules (visicore-cribl-packs), and VisiCore pack validation (validate-pack).",
+  "name": "visicore-cribl",
+  "description": "Cribl guidance, VisiCore pack rules, and validation for packs and apps.",
   "owner": {
     "name": "VisiCore"
   },

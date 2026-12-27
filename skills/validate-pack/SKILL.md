@@ -54,24 +54,25 @@ rm -rf ./tmp/pack-review
 ## Validation Checks
 
 ### Naming & ID Conventions
-- [ ] Pack ID follows correct prefix format: `cc-edge-<source>-io` for edge packs, `cc-stream-<source>-io` for stream packs
+- [ ] The pack ID is unique, lowercase, and uses hyphens
+- [ ] `tags.useCase` in `package.json` lists every use case that applies: `reduction`, `routing`, `filtering`, `enrichment`, `aggregation`
 - [ ] No pipeline is named `main` — all pipelines must have descriptive names
 - [ ] Route names are descriptive (not `route1`, `new_route`, etc.)
-- [ ] Source and destination IDs are kebab-case and descriptive
+- [ ] Source and destination IDs are descriptive and follow one style
 - [ ] Worker group names follow org conventions if present
 
 ### Routing Configuration
-- [ ] All routes use `__group` field — NOT `input_id` (breaks on source rename)
-- [ ] No hardcoded `input_id` references anywhere in route filters
-- [ ] All sources set a `datatype` field through their `metadata`
+- [ ] Routes in a pack that ships sources send events to `output: __group`
+- [ ] Route filters use a field that the source sets, not a hardcoded `__inputId` (breaks on source rename)
 - [ ] Route filter expressions are valid Cribl JS expressions
 - [ ] Route filter expressions actually evaluate to dynamic conditions (not static truthy values)
 - [ ] Default/catch-all route exists
 
 ### Sources
 - [ ] Each source has a meaningful description
-- [ ] No hardcoded file paths — use environment variables for paths (e.g. `${env.CLAUDE_LOG_PATH}`)
+- [ ] File paths can be changed without editing the pack. File Monitor's search path can't use a pack variable or an expression, but it can start with an environment variable: `$CRIBL_LOG_ROOT/var/log` reads `/var/log` when the variable is unset
 - [ ] No hardcoded IPs or ports that should be configurable
+- [ ] Exec sources run one short, readable command; parsing belongs in the pipeline
 - [ ] File monitor sources have appropriate polling intervals
 - [ ] Port listeners have appropriate TLS config if handling sensitive data
 - [ ] REST collectors have `rejectUnauthorized: true` (TLS cert verification enabled)
@@ -86,30 +87,35 @@ rm -rf ./tmp/pack-review
 
 ### Pipelines & Functions
 For each pipeline and function:
+- [ ] Every pipeline starts with a Comment function that sums up the whole pipeline
+- [ ] Long pipelines and route tables use groups, and each function group starts with a Comment; a handful of items needs no groups
+- [ ] Expressions don't use optional chaining (`?.`), because Cribl can't read it
 - [ ] Functions are ordered logically (parse -> enrich -> mask -> route)
 - [ ] No redundant or no-op functions
 - [ ] Eval functions don't use overly broad logic or dangerous JS
+- [ ] Built-in functions do the work; no Code function
 - [ ] Drop functions have explicit, tight filter conditions (not dropping too broadly)
 - [ ] Serialize functions output the correct format for downstream destination
+- [ ] Fields that a source puts beside `_raw` are serialized into `_raw`, because some destinations send only `_raw`
 - [ ] Regex Extract patterns are valid and non-catastrophic (no ReDoS risk)
 - [ ] Lookup functions reference files that exist in the pack
 
 ### PII & Security
-- [ ] Fields commonly containing PII are masked or suppressed:
-  - `email`, `username`, `user`, `src_ip`, `dest_ip`, `ssn`, `phone`, `address`
-  - Any field matching patterns: `*_email`, `*_user`, `*_id`, `*_name`
+- [ ] Sample events hold no real personal or machine details, including every serial number: each one is replaced with an obviously fake value in the same format, or the events are publicly available samples, used as-is
 - [ ] Mask functions use appropriate replacement (e.g. `***` not full hash where not needed)
-- [ ] No PII flowing to destinations without masking
 - [ ] No credentials or API keys hardcoded in function expressions
 - [ ] No plaintext `username`/`password` or `changeme` placeholder credentials left in collector configs — use Cribl secrets
 
 ### Test Coverage
 Check for presence of:
 - [ ] `README.md` or `DESCRIPTION.md` in pack
-- [ ] Sample events in `samples/` or equivalent
+- [ ] Sample events in `data/samples/`, as the source collects them, before any pipeline
+- [ ] Each pipeline has at least 20 sample events
+- [ ] The pack passes its tests on Cribl's latest minor version and the one before it (N-1)
+- [ ] `minLogStreamVersion` in `package.json` is the oldest version that passes those tests, never newer than N-1; the README points to it instead of repeating a number
 - [ ] Any existing test definitions
 
-If sample events exist in `./samples/`, run them through the pipeline logic and validate expected output.
+If sample events exist in `data/samples/`, run them through the pipeline logic and validate expected output.
 
 ---
 
@@ -164,10 +170,9 @@ These are the non-negotiable standards enforced during review:
 
 | Standard | Rule |
 |---|---|
-| Pack ID format | `cc-edge-<source>-io` for edge packs, `cc-stream-<source>-io` for stream packs |
+| Pack ID | Unique, lowercase, with hyphens |
 | Pipeline naming | Never `main` — always descriptive |
-| Routing field | Always `__group`, never `input_id` |
-| Source metadata | `datatype` field required on all sources |
+| Routing | Output `__group`; never filter on a hardcoded `__inputId` |
 | Destinations | Prefer global destinations over per-pack duplicates |
-| File paths | Always environment variables, never hardcoded |
-| PII | Must be masked before any destination |
+| File paths | Changeable through a variable, with a working default |
+| PII | None in sample events; use obviously fake values in the same format, or public samples as-is |
