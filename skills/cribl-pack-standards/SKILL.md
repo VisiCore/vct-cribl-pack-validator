@@ -12,11 +12,9 @@ Read Cribl's page first: [Packs Publication Standards][standards]. If it
 differs from this skill, follow the page. If you can't open it, apply this
 checklist.
 
-Cribl rejects a Pack that misses a requirement. Copy the format from these
-examples:
-
-- [README](references/example-readme.md)
-- [Pipeline and Routes](references/example-pipeline.yml)
+Cribl rejects a Pack that misses a requirement. For the format of each file,
+follow the [VisiCore pack template][template]: its [README][readme],
+[Pipeline][pipeline], and [Routes][routes].
 
 Cribl's own model Packs are [Syslog Pre-processing][syslog] for Stream and Edge,
 and [Palo Alto Networks Traffic][palo-alto] for Search.
@@ -104,5 +102,9 @@ and [Palo Alto Networks Traffic][palo-alto] for Search.
 
 [marketplace]: https://marketplace.cribl.io/
 [palo-alto]: https://marketplace.cribl.io/packs/cribl-search-palo-alto-networks-traffic
+[pipeline]: https://github.com/VisiCore/vct-visicore-pack-template/blob/main/default/pipelines/vct_example/conf.yml
+[readme]: https://github.com/VisiCore/vct-visicore-pack-template/blob/main/README.md
+[routes]: https://github.com/VisiCore/vct-visicore-pack-template/blob/main/default/pipelines/route.yml
 [standards]: https://docs.cribl.io/stream/packs-standards/
 [syslog]: https://marketplace.cribl.io/packs/cribl-syslog-input
+[template]: https://github.com/VisiCore/vct-visicore-pack-template

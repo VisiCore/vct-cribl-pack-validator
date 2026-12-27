@@ -8,16 +8,8 @@ that variable and send events to `output: __group` with
 Ship every Source and every Collector schedule turned off.
 
 Never ship a Destination in a published Pack. Users set up their own after they
-install the Pack, and Cribl's own recent Packs work the same way. Say so in the
-README's Deployment section. For Edge, write Fleet instead of Worker Group:
+install the Pack, and Cribl's own recent Packs work the same way. Copy the text
+that explains this, and how to keep events while a Destination is down, from the
+Deployment section of the [template's README][readme].
 
-> The Pack includes Collectors but no Destination. Its events go to your Worker
-> Group's Routes, so one of those must send them to your Destination. Don't also
-> select the Pack as a Pipeline in a Worker Group Route: its events would be
-> processed twice.
-
-Cribl can lose events that leave a Pack this way while the Destination is down.
-In the README, tell users to turn on a [persistent queue][queue] in their
-Destination and to set its **Mode** to **Always On**.
-
-[queue]: https://docs.cribl.io/edge/persistent-queues-destinations/
+[readme]: https://github.com/VisiCore/vct-visicore-pack-template/blob/main/README.md
