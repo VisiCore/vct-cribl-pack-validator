@@ -8,9 +8,11 @@
 | `index` | Splunk only, off by default. A Pack variable. |
 | `metadata.version` | The OCSF version, when the Pack adds OCSF fields. |
 
-Name a `datatype` like a Splunk `sourcetype`: `<vendor>:<data>`, such as
-`dynatrace:problems`. This gives users familiar names, and the Pack still works
-the same for every Destination.
+Use the `sourcetype` names of the vendor's Splunk add-on as `datatype` values,
+such as `dynatrace:problem` and `dynatrace:metrics_v2`. Do this also when the data
+doesn't go to Splunk. Look the names up in the add-on's `inputs.conf`,
+`props.conf`, and code. Make up a name only for data that the add-on doesn't
+collect, in the same style: `<vendor>:<data>`.
 
 Name the variables `vct_datatype_<name>` and `vct_index_<name>`. When people
 change a `datatype` variable, the Routes and `sourcetype` follow.
