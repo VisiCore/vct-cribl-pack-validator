@@ -2,8 +2,9 @@
 
 AI-powered Cribl pack review and validation using Claude Code. Point it at a `.crbl` file, get a structured review report back.
 
-The repo ships one Claude Code plugin, `visicore-cribl`, with these skills:
+The repo ships one plugin, `visicore-cribl`, for Claude Code, Codex, and Antigravity, with these skills:
 
+- `cribl-pack-standards` — Cribl's Packs Publication Standards as a checklist, with example files
 - `validate-pack` — the pack review below
 - `validate-app` — app review against Cribl's guides
 - `visicore-cribl-packs` — VisiCore pack rules (naming, routing, releases, testing)
@@ -15,10 +16,7 @@ The plugin version is in `.claude-plugin/plugin.json`.
 
 ## What It Does
 
-Validates Cribl packs against the official pack standards published by Cribl:
-
-- [Cribl Stream pack standards](https://docs.cribl.io/stream/packs-standards/)
-- [Cribl Edge pack standards](https://docs.cribl.io/edge/packs-standards/)
+Validates Cribl packs against Cribl's [Packs Publication Standards](https://docs.cribl.io/stream/packs-standards/), plus extra checks of our own.
 
 Coverage areas:
 
@@ -33,34 +31,27 @@ Coverage areas:
 
 ## Prerequisites
 
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed
+- [Claude Code](https://docs.anthropic.com/en/docs/claude-code), Codex, or Antigravity installed
 - A Cribl `.crbl` pack file to validate
 
 ---
 
 ## Installation
 
-Clone the repo:
+Install the skills once, for the tool you use:
 
 ```bash
-git clone https://github.com/VisiCore/vct-cribl-pack-validator
-cd vct-cribl-pack-validator
+# Claude Code
+claude plugin marketplace add VisiCore/vct-cribl-pack-validator
+claude plugin install visicore-cribl@visicore-cribl
+
+# Codex
+codex plugin marketplace add VisiCore/vct-cribl-pack-validator
+codex plugin add visicore-cribl@visicore-cribl
+
+# Antigravity
+agy plugin install https://github.com/VisiCore/vct-cribl-pack-validator
 ```
-
-To use the skills from **any directory**, add the marketplace and plugin to your Claude Code settings (`~/.claude/settings.json`, or a repo's `.claude/settings.json`):
-
-```json
-{
-  "extraKnownMarketplaces": {
-    "visicore-cribl": {
-      "source": { "source": "github", "repo": "VisiCore/vct-cribl-pack-validator" }
-    }
-  },
-  "enabledPlugins": { "visicore-cribl@visicore-cribl": true }
-}
-```
-
-Or install it once per user: `claude plugin install visicore-cribl@visicore-cribl`.
 
 ---
 
@@ -118,27 +109,14 @@ Reports are saved to `./reports/<pack_id>-<date>.md` and look like this:
 
 ---
 
-## Pack Standards Enforced
-
-| Standard | Rule |
-|---|---|
-| Pack ID | Unique, lowercase, with hyphens |
-| Pipeline naming | Never `main` — always descriptive |
-| Routing | Output `__group`; never filter on a hardcoded `__inputId` |
-| Destinations | Prefer global destinations (post March 2026) |
-| File paths | Changeable through a variable, with a working default |
-| PII | None in sample events; use obviously fake values in the same format, or public samples as-is |
-
----
-
 ## Repo Structure
 
 ```text
 vct-cribl-pack-validator/
 ├── .claude-plugin/        ← marketplace and plugin manifests
 ├── skills/
-│   ├── validate-pack/
-│   │   └── SKILL.md   ← validation checks (single source of truth)
+│   ├── cribl-pack-standards/  ← Cribl's own rules, with example files
+│   ├── validate-pack/         ← review steps, report format, extra checks
 │   ├── validate-app/          ← app review
 │   ├── visicore-cribl-packs/  ← VisiCore pack rules
 │   └── cribl/                 ← generic Cribl guidance
@@ -150,9 +128,9 @@ vct-cribl-pack-validator/
 
 ## Contributing
 
-All validation logic lives in a single file:
-`skills/validate-pack/SKILL.md`. Update checks, report format, or
-standards there — no duplication to keep in sync.
+Each rule lives in one place. Cribl's own rules are in
+`skills/cribl-pack-standards/`. The report format and every other check are in
+`skills/validate-pack/SKILL.md`.
 
 Pull requests welcome for additional validation checks and improvements.
 
