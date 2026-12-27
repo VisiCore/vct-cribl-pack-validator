@@ -3,6 +3,7 @@
 | Field | Rule |
 | --- | --- |
 | `datatype` | Required. A Pack variable that Sources set and Routes filter on. |
+| `__packsource` | Required. The Pack ID as fixed text, set by every Source. Routes outside the Pack filter on it. |
 | `sourcetype` | Splunk only, off by default. `sourcetype` = `datatype` by default; to override it, change the `datatype` variable. |
 | `index` | Splunk only, off by default. A Pack variable. |
 | `metadata.version` | The OCSF version, when the Pack adds OCSF fields. |
