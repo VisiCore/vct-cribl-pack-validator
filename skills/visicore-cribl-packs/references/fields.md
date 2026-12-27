@@ -2,11 +2,15 @@
 
 | Field | Rule |
 | --- | --- |
-| `datatype` | Required. A Pack variable that Sources set and Routes filter on. |
-| `__packsource` | Required. The Pack ID as fixed text, set by every Source. Routes outside the Pack filter on it. |
+| `datatype` | Required, and VisiCore's own. A Pack variable that Sources set and Routes filter on. |
+| `__packsource` | Required, and a [norm in Cribl's Packs](../../cribl/references/pack-norms.md). Fixed text, `'<pack_id>.<source>'`, that every Source sets. |
 | `sourcetype` | Splunk only, off by default. `sourcetype` = `datatype` by default; to override it, change the `datatype` variable. |
 | `index` | Splunk only, off by default. A Pack variable. |
 | `metadata.version` | The OCSF version, when the Pack adds OCSF fields. |
+
+Name a `datatype` like a Splunk `sourcetype`: `<vendor>:<data>`, such as
+`dynatrace:problems`. This gives users familiar names, and the Pack still works
+the same for every Destination.
 
 Name the variables `vct_datatype_<name>` and `vct_index_<name>`. When people
 change a `datatype` variable, the Routes and `sourcetype` follow.

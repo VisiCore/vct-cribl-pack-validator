@@ -26,9 +26,8 @@ and [Palo Alto Networks Traffic][palo-alto] for Search.
 - [ ] A Pack with a Source or Collector also includes its Destination. Many of
       Cribl's own recent Packs send events to the Worker Group's Routes instead.
 - [ ] The README lists the Sources and any Destinations inside.
-- [ ] The README gives the filter that catches the Pack's events in a global
-      Route. Cribl's page also asks for a warning against selecting the Pack
-      itself as that Route's Pipeline.
+- [ ] Cribl's page asks the README to warn against selecting the Pack itself as
+      a Pipeline in a global Route.
 
 ### Routes
 

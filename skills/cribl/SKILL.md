@@ -9,6 +9,8 @@ description: >-
 
 - Use when building, reviewing, or publishing a Pack:
   [cribl-pack-standards](../cribl-pack-standards/SKILL.md).
+- Use when building a Pack with Sources:
+  [norms in Cribl's own Packs](references/pack-norms.md).
 - Use when checking Edge input configuration:
   [Edge `inputs.yml` schema][inputs].
 - Use when configuring File Monitor: [File Monitor Source][file-monitor].

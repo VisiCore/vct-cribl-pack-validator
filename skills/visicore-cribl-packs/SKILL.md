@@ -21,7 +21,7 @@ Where a rule below differs from Cribl's, the rule below wins. Check a finished
 Pack with [validate-pack](../validate-pack/SKILL.md) and the rules below.
 
 Write a README for a Cribl admin. Cover only what is special about this Pack:
-its variables, its filter, and what its data looks like. Tell people what to do,
+its variables, its datatypes, and what its data looks like. Tell people what to do,
 and leave out how Cribl itself works, such as menu paths, commits, and queues.
 
 |Reference|Use it for|
