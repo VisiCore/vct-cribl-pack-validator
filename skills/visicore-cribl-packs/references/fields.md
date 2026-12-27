@@ -3,7 +3,7 @@
 | Field | Rule |
 | --- | --- |
 | `datatype` | Required, and VisiCore's own. A Pack variable that Sources set and Routes filter on. |
-| `__packsource` | Required, and a [norm in Cribl's Packs](cribl-norms.md). Fixed text, `'<pack_id>.<source>'`, that every Source sets. |
+| `__packsource` | Required, and a [norm in Cribl's Packs](../../cribl/references/pack-norms.md). Fixed text, `'<pack_id>.<source>'`, that every Source sets. |
 | `sourcetype` | Splunk only, off by default. `sourcetype` = `datatype` by default; to override it, change the `datatype` variable. |
 | `index` | Splunk only, off by default. A Pack variable. |
 | `metadata.version` | The OCSF version, when the Pack adds OCSF fields. |
