@@ -1,7 +1,7 @@
 # Fields
 
 | Field | Rule |
-|---|---|
+| --- | --- |
 | `datatype` | Required. A Pack variable that Sources set and Routes filter on. |
 | `sourcetype` | Splunk only, off by default. `sourcetype` = `datatype` by default; to override it, change the `datatype` variable. |
 | `index` | Splunk only, off by default. A Pack variable. |
@@ -14,6 +14,7 @@ Leave destination-specific formatting off by default. For Splunk, use one Eval
 Function that sets `sourcetype` and `index`, with the filter
 `C.vars.vct_enable_splunk_fields`. That variable is `false` by default.
 
-Some Sources put fields beside `_raw`. End those Pipelines with a Serialize Function that writes every field into
+Some Sources put data fields beside `_raw`. `_time`, `datatype`, and the Splunk
+fields don't count. End those Pipelines with a Serialize Function that writes every field into
 `_raw` as JSON, then an Eval that removes the top-level copies. Destinations
 that send only `_raw` then lose nothing.

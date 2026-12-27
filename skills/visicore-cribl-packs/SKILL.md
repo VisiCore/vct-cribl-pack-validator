@@ -10,15 +10,20 @@ description: >-
 Start a new Pack from the
 [VisiCore pack template](https://github.com/VisiCore/vct-visicore-pack-template).
 
+Before you build or change a Pack, look at how Cribl's newest Packs do it. The
+[Dispensary catalog](https://packs.cribl.io/api/v1/packs/dispensary) lists every
+Pack with its `date` and its download path in `Key`. Also check that nobody
+already publishes the same Pack.
+
 Use the [generic Cribl skill](../cribl/SKILL.md) for product guidance, and
-Cribl's [Pack Review Checklist](https://docs.cribl.io/edge/packs-standards/)
-for pack standards. Check a finished Pack with
-[validate-pack](../validate-pack/SKILL.md) and the rules below.
+[cribl-pack-standards](../cribl-pack-standards/SKILL.md) for Cribl's rules.
+Where a rule below differs from Cribl's, the rule below wins. Check a finished
+Pack with [validate-pack](../validate-pack/SKILL.md) and the rules below.
 
 |Reference|Use it for|
 |---|---|
 |[naming.md](references/naming.md)|Pack, Source, Destination, Pipeline and Route names|
-|[routes-pipelines.md](references/routes-pipelines.md)|Routing by `datatype`|
+|[routes-pipelines.md](references/routes-pipelines.md)|Routing by `datatype`, and no Destination|
 |[fields.md](references/fields.md)|Fields that every Pipeline sets|
 |[samples.md](references/samples.md)|Sample events|
 |[testing.md](references/testing.md)|Repository checks|
