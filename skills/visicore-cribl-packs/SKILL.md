@@ -20,10 +20,13 @@ Use the [generic Cribl skill](../cribl/SKILL.md) for product guidance, and
 Where a rule below differs from Cribl's, the rule below wins. Check a finished
 Pack with [validate-pack](../validate-pack/SKILL.md) and the rules below.
 
+In a README, tell people what to do. Leave out what not to do, and anything that
+is true for every Pack.
+
 |Reference|Use it for|
 |---|---|
 |[naming.md](references/naming.md)|Pack, Source, Destination, Pipeline and Route names|
-|[routes-pipelines.md](references/routes-pipelines.md)|Routing by `datatype`, and no Destination|
+|[routes-pipelines.md](references/routes-pipelines.md)|Routing by `datatype`, and out of the Pack|
 |[fields.md](references/fields.md)|Fields that every Pipeline sets|
 |[samples.md](references/samples.md)|Sample events|
 |[testing.md](references/testing.md)|Repository checks|

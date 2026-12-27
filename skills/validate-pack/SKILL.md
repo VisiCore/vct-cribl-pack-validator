@@ -93,7 +93,7 @@ rm -rf ./tmp/pack-review
 
 ### Destinations
 
-- [ ] A pack with sources but no destination passes when its routes use `__group` and its README says where the events go
+- [ ] A pack with sources has no destination. Its routes use `__group`, and its README tells users which route to add
 - [ ] No duplicate destination definitions that should be global destinations
 - [ ] Destinations reference global destinations where available (post March 2026 platform update)
 - [ ] Destination IDs are descriptive
