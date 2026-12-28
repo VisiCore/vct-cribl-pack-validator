@@ -4,7 +4,7 @@ Use Cribl’s [external Git guide][guide] for current behavior. These public
 repositories are examples:
 
 - Git deployment example: [criblpacks/HelloPacks][h].
-- Historical Pack example: [criblpacks/cribl-knowledge-pack v0.5.0][k].
+- Historical pack example: [criblpacks/cribl-knowledge-pack v0.5.0][k].
 
 The Knowledge Pack revision is historical; verify current behavior against
 Cribl’s guide.

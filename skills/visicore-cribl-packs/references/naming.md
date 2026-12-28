@@ -10,4 +10,4 @@
 | Variable | `vct_<name>` |
 | `datatype` value | no prefix |
 
-Append `-io` to the Pack ID when the Pack includes a Source or Destination.
+Append `-io` to the pack ID when the pack includes a Source or Destination.

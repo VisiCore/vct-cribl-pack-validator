@@ -1,6 +1,6 @@
 # Samples
 
-- Capture each event from the Pack's own Source with **Capture** set to
+- Capture each event from the pack's own Source with **Capture** set to
   **Before pre-processing Pipeline**. Do not write or reshape events by hand.
 - Replace only personal and machine details, including every serial number. Use one fixed, obviously fake
   value in the same format: `example-user`, `example-mac`, `192.0.2.10`,

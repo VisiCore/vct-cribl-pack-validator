@@ -7,19 +7,19 @@ description: >-
 
 # Cribl Pack Guidance
 
-- Use when building, reviewing, or publishing a Pack:
+- Use when building, reviewing, or publishing a pack:
   [cribl-pack-standards](../cribl-pack-standards/SKILL.md).
-- Use when building a Pack with Sources:
-  [norms in Cribl's own Packs](references/pack-norms.md).
+- Use when building a pack with Sources:
+  [norms in Cribl's own packs](references/pack-norms.md).
 - Use when checking Edge input configuration:
   [Edge `inputs.yml` schema][inputs].
 - Use when configuring File Monitor: [File Monitor Source][file-monitor].
 - Use when configuring Exec: [Exec Source][exec].
 - Use when writing masking expressions: [C.Mask expressions][mask].
-- Use when planning Pack variables: [Pack configuration plan][variables].
+- Use when planning pack variables: [Pack configuration plan][variables].
 - Use when configuring Routes: [Edge Routes][routes].
 - Use when configuring Pipelines: [Edge Pipelines][pipelines].
-- Use when managing Git-backed Packs: [external Git guide][git] and
+- Use when managing Git-backed packs: [external Git guide][git] and
   [deployment examples](references/deployment-gitops.md).
 - Use when clarifying Cribl terms: [glossary](references/glossary.md).
 
