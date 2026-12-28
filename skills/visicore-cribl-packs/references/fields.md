@@ -2,13 +2,13 @@
 
 | Field | Rule |
 | --- | --- |
-| `datatype` | Required, and VisiCore's own. A Pack variable that Sources set and Routes filter on. |
-| `__packsource` | Required, and a [norm in Cribl's Packs](../../cribl/references/pack-norms.md). Fixed text, `'<pack_id>.<source>'`, that every Source sets. |
+| `datatype` | Required, and VisiCore's own. A pack variable that Sources set and Routes filter on. |
+| `__packsource` | Required, and a [norm in Cribl's packs](../../cribl/references/pack-norms.md). Fixed text, `'<pack_id>.<source>'`, that every Source sets. |
 | `sourcetype` | Splunk only, off by default. `sourcetype` = `datatype` by default; to override it, change the `datatype` variable. |
-| `index` | Splunk only, off by default. A Pack variable. |
-| `metadata.version` | The OCSF version, when the Pack adds OCSF fields. OCSF requires this field name. |
+| `index` | Splunk only, off by default. A pack variable. |
+| `metadata.version` | The OCSF version, when the pack adds OCSF fields. OCSF requires this field name. |
 
-Keep the OCSF version in one Pack variable, `_vct_ocsf_metadata_version`. Every
+Keep the OCSF version in one pack variable, `_vct_ocsf_metadata_version`. Every
 Pipeline that adds OCSF fields sets `metadata.version` from it. The `_` tells
 people to leave a variable as it is. They can change any variable that starts
 with `vct_`.

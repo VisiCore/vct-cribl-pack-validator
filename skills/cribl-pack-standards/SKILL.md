@@ -12,21 +12,21 @@ Read Cribl's page first: [Packs Publication Standards][standards]. If it
 differs from this skill, follow the page. If you can't open it, apply this
 checklist.
 
-Cribl rejects a Pack that misses a requirement. For the format of each file,
+Cribl rejects a pack that misses a requirement. For the format of each file,
 follow the [VisiCore pack template][template]: its [README][readme],
 [Pipeline][pipeline], and [Routes][routes].
 
-Cribl's own model Packs are [Syslog Pre-processing][syslog] for Stream and Edge,
+Cribl's own model packs are [Syslog Pre-processing][syslog] for Stream and Edge,
 and [Palo Alto Networks Traffic][palo-alto] for Search.
 
 ## Stream and Edge Packs
 
 ### Sources and Destinations
 
-- [ ] A Pack with a Source or Collector also includes its Destination. Many of
-      Cribl's own recent Packs send events to the Worker Group's Routes instead.
+- [ ] A pack with a Source or Collector also includes its Destination. Many of
+      Cribl's own recent packs send events to the Worker Group's Routes instead.
 - [ ] The README lists the Sources and any Destinations inside.
-- [ ] Cribl's page asks the README to warn against selecting the Pack itself as
+- [ ] Cribl's page asks the README to warn against selecting the pack itself as
       a Pipeline in a global Route.
 
 ### Routes
@@ -39,7 +39,7 @@ and [Palo Alto Networks Traffic][palo-alto] for Search.
 
 ### Pipelines
 
-- [ ] At least one Pipeline of the Pack's own.
+- [ ] At least one Pipeline of the pack's own.
 - [ ] Built-in Pipelines are unchanged: `apache_sample_pipeline`, `devnull`,
       `main`, `passthru`, and `prometheus_metrics`.
 - [ ] Each Pipeline starts with a Comment Function that sums up all of it.
@@ -53,7 +53,7 @@ and [Palo Alto Networks Traffic][palo-alto] for Search.
 - [ ] 20 or more events in each file. Cribl recommends 100 or more.
 - [ ] No expiration date.
 - [ ] No personal data, customer data, or customer hostnames.
-- [ ] Every file works on a clean installation of the Pack.
+- [ ] Every file works on a clean installation of the pack.
 
 ## Search Packs
 
@@ -61,7 +61,7 @@ and [Palo Alto Networks Traffic][palo-alto] for Search.
 - [ ] Lookups are referenced as `pack(<pack_id>).<lookup_file_name>`.
 - [ ] Datatypes are included where the data needs parsing.
 
-## All Packs
+## All packs
 
 ### Files and settings
 
@@ -70,9 +70,9 @@ and [Palo Alto Networks Traffic][palo-alto] for Search.
 - [ ] Display name: readable, with spaces and the vendor's own spelling, without
       `cc-` or `cribl-`.
 - [ ] Version: SemVer, `0.1.0` or higher. Beta quality is `0.9.0`.
-- [ ] Description: one or two sentences that say why to use the Pack.
+- [ ] Description: one or two sentences that say why to use the pack.
 - [ ] Author: a name, a company, or `Name - Company`.
-- [ ] Data types and use cases: all that apply. Count what the Pack does, not
+- [ ] Data types and use cases: all that apply. Count what the pack does, not
       what the vendor's API does before it.
 - [ ] Tags and a logo: optional, but recommended.
 
@@ -84,20 +84,20 @@ and [Palo Alto Networks Traffic][palo-alto] for Search.
 
 | Section | Must hold |
 | --- | --- |
-| About this Pack | The benefits first, then what the Pack does and which product it is for |
+| About this Pack | The benefits first, then what the pack does and which product it is for |
 | Deployment | Every step until it runs: filters, Sources, Destinations, Functions, Lookups. For Search: Dataset Provider, Dataset, Datatype, Macros |
 | Upgrades | Optional. What to watch for when upgrading a changed copy |
-| Release Notes | `Version 1.2.0 - 2022-07-11`, then bullets. Newest first. The top version equals the Pack's version. The first one says `Initial release` |
+| Release Notes | `Version 1.2.0 - 2022-07-11`, then bullets. Newest first. The top version equals the pack's version. The first one says `Initial release` |
 | Contributing to the Pack | A way to contribute that works today |
 | License | The name of a public license, with a link |
 
 ## Test and publish
 
-1. Export the Pack as a `.crbl` file.
+1. Export the pack as a `.crbl` file.
 2. Import it into a fresh Cribl environment and go through this checklist.
 3. Sign in to the [Cribl Marketplace][marketplace]. On **Packs**, select
    **Publish Pack**, then **Upload Pack Binary**.
-4. Select the file and submit it. The Pack's owner must accept the Developer
+4. Select the file and submit it. The pack's owner must accept the Developer
    Terms.
 5. Wait for the answer from `packs@cribl.io`. It usually takes a week or more.
 

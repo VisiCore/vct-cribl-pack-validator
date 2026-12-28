@@ -1,7 +1,7 @@
 # Pack Releases
 
 The [pack template][template] holds the shared release workflow, and every
-Pack calls it. Raise the version in `package.json` on `main`, and the workflow
+pack calls it. Raise the version in `package.json` on `main`, and the workflow
 publishes the release with its `.crbl` file.
 
 The workflow can also upload each new release to Cribl's Dispensary. This is off

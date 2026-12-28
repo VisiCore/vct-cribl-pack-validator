@@ -1,10 +1,10 @@
 # Samples
 
-- Capture each event from the Pack's own Source with **Capture** set to
+- Capture each event from the pack's own Source with **Capture** set to
   **Before the pre-processing Pipeline**. Do not write or reshape events by hand.
-- Add a sample from each later stage that the Pack uses:
+- Add a sample from each later stage that the pack uses:
 
-  | The Pack has a | Also capture |
+  | The pack has a | Also capture |
   | --- | --- |
   | Pre-processing Pipeline | **Before the Routes** |
   | Post-processing Pipeline | **Before the post-processing Pipeline** |
@@ -17,6 +17,6 @@
   them. Copy them as-is, and replace only people's names and email addresses.
   Name the source and its license in the README, and put the license text in
   `data/licenses/`.
-- Remove `__metadata`. Edge itself adds node details there, so the Pack can't
+- Remove `__metadata`. Edge itself adds node details there, so the pack can't
   rename it.
 - Ship one file for each Pipeline, with 20 to 100 events for each Source.

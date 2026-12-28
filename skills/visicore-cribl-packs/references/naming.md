@@ -10,10 +10,10 @@
 | Route name | Words with spaces, such as `macOS Unified Logs` |
 | Variable that people may change | `vct_<name>` |
 | Variable that people leave alone | `_vct_<name>` |
-| Internal field of the Pack's own | `__vct_<name>` |
+| Internal field of the pack's own | `__vct_<name>` |
 | `datatype` value | no prefix |
 
-Append `-io` to the Pack ID when the Pack includes a Source or Destination.
+Append `-io` to the pack ID when the pack includes a Source or Destination.
 
 The `_` in front of a Source or Destination marks an original. People clone
 it, name the clone without the `_`, and change only the clone. An upgrade then
