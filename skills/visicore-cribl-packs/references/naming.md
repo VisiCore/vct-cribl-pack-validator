@@ -4,10 +4,23 @@
 | --- | --- |
 | Pack ID and repository | `vct-visicore-<edge or stream>-<name>` |
 | App ID and repository | `vct-visicore-<name>` |
-| Source | `vct_in_<name>` |
-| Destination | `vct_out_<name>` |
-| Pipeline and Route | `vct_<datatype>` |
-| Variable | `vct_<name>` |
+| Source | `_vct_in_<name>` |
+| Destination | `_vct_out_<name>` |
+| Pipeline ID and Route ID | `vct_<name>`, the same for both |
+| Route name | Words with spaces, such as `macOS Unified Logs` |
+| User-configurable variable | `vct_<name>` |
+| Internal variable | `_vct_<name>` |
+| Internal field of the pack's own | `__vct_<name>` |
 | `datatype` value | no prefix |
 
 Append `-io` to the pack ID when the pack includes a Source or Destination.
+
+The `_` in front of a Source or Destination marks an original. Users clone
+it, name the clone without the `_`, and change only the clone. An upgrade then
+updates the originals and keeps the clones.
+
+Only the Cribl HTTP and Cribl TCP Destinations [send on][internal] fields that
+start with `__`. `datatype` has no `__`, because users may want to send it to
+other Destinations too.
+
+[internal]: https://docs.cribl.io/stream/destinations-cribl-http/

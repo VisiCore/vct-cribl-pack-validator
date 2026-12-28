@@ -20,6 +20,9 @@ Use the [generic Cribl skill](../cribl/SKILL.md) for product guidance, and
 Where a rule below differs from Cribl's, the rule below wins. Check a finished
 pack with [validate-pack](../validate-pack/SKILL.md) and the rules below.
 
+In a pack's `AGENTS.md`, write only what is true for that pack alone. Never repeat
+a rule from these skills there.
+
 Write a README for a Cribl admin. Cover only what is special about this pack:
 its variables, its datatypes, and what its data looks like. Tell people what to do,
 and leave out how Cribl itself works, such as menu paths, commits, and queues.
