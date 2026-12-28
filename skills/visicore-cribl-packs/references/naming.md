@@ -8,7 +8,8 @@
 | Destination | `_vct_out_<name>` |
 | Pipeline ID and Route ID | `vct_<name>`, the same for both |
 | Route name | Words with spaces, such as `macOS Unified Logs` |
-| Variable | `vct_<name>` |
+| Variable that people may change | `vct_<name>` |
+| Variable that people leave alone | `_vct_<name>` |
 | Internal field of the Pack's own | `__vct_<name>` |
 | `datatype` value | no prefix |
 

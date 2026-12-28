@@ -6,7 +6,12 @@
 | `__packsource` | Required, and a [norm in Cribl's Packs](../../cribl/references/pack-norms.md). Fixed text, `'<pack_id>.<source>'`, that every Source sets. |
 | `sourcetype` | Splunk only, off by default. `sourcetype` = `datatype` by default; to override it, change the `datatype` variable. |
 | `index` | Splunk only, off by default. A Pack variable. |
-| `metadata.version` | The OCSF version, when the Pack adds OCSF fields. |
+| `metadata.version` | The OCSF version, when the Pack adds OCSF fields. OCSF requires this field name. |
+
+Keep the OCSF version in one Pack variable, `_vct_ocsf_metadata_version`. Every
+Pipeline that adds OCSF fields sets `metadata.version` from it. The `_` tells
+people to leave a variable as it is. They can change any variable that starts
+with `vct_`.
 
 Use the `sourcetype` names of the vendor's Splunk add-on as `datatype` values,
 such as `dynatrace:problem` and `dynatrace:metrics_v2`. Do this also when the data
@@ -22,9 +27,10 @@ Function that sets `sourcetype` and `index`, with the filter
 `C.vars.vct_enable_splunk_fields`. That variable is `false` by default.
 
 Some Sources put data fields beside `_raw`. `_time`, `datatype`, `host`,
-`source`, and the Splunk fields don't count. End those Pipelines with a Serialize Function that writes every field into
-`_raw` as JSON, then an Eval that removes the top-level copies. Destinations
-that send only `_raw` then lose nothing. Events without `_raw` don't need this:
-Splunk HEC then [sends every field as JSON][hec].
+`source`, and the Splunk fields don't count. End those Pipelines with a
+Serialize Function that writes every field into `_raw` as JSON, then an Eval
+that removes the top-level copies. Destinations that send only `_raw` then lose
+nothing. Events without `_raw` don't need this: Splunk HEC then
+[sends every field as JSON][hec].
 
 [hec]: https://docs.cribl.io/stream/destinations-splunk-hec/#event-format
