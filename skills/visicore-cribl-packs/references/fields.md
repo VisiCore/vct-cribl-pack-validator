@@ -8,6 +8,10 @@
 | `index` | Splunk only, off by default. A pack variable. |
 | OCSF fields | Optional, off by default. `metadata.version` holds the OCSF version, because OCSF requires that name. |
 
+Control everything optional with a variable, `vct_enable_<name>`, that is
+`false` by default. Never tell people to remove or edit a part of the pack. Put
+notes for pack authors in these rules, never in a file that ships.
+
 Add all OCSF fields in one Eval Function with the filter
 `C.vars.vct_enable_ocsf_fields`. That variable is `false` by default.
 
