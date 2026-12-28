@@ -14,5 +14,11 @@ In a long list of Routes, group the ones for the same product.
 A Pack with Sources has no Destination. Users route its events to their own by
 `datatype` or by `__packsource`. The README gives both values.
 
-Sending events to the Worker Group's Routes needs Cribl 4.17.0, so set
-`minLogStreamVersion` to at least that.
+Set `minLogStreamVersion` to at least the version that every feature needs:
+
+| Feature | Needs Cribl |
+| --- | --- |
+| Sending events to the Worker Group's Routes | 4.17.0 |
+| Apple Unified Logs Source | 4.18.0 |
+
+Add a row when you use a feature that needs a newer version.
