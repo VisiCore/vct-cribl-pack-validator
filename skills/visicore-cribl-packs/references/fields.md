@@ -2,11 +2,11 @@
 
 | Field | Rule |
 | --- | --- |
-| `datatype` | Required, and VisiCore's own. A Pack variable that Sources set and Routes filter on. |
-| `__packsource` | Required, and a [norm in Cribl's Packs](../../cribl/references/pack-norms.md). Fixed text, `'<pack_id>.<source>'`, that every Source sets. |
+| `datatype` | Required, and VisiCore's own. A pack variable that Sources set and Routes filter on. |
+| `__packsource` | Required, and a [norm in Cribl's packs](../../cribl/references/pack-norms.md). Fixed text, `'<pack_id>.<source>'`, that every Source sets. |
 | `sourcetype` | Splunk only, off by default. `sourcetype` = `datatype` by default; to override it, change the `datatype` variable. |
-| `index` | Splunk only, off by default. A Pack variable. |
-| `metadata.version` | The OCSF version, when the Pack adds OCSF fields. |
+| `index` | Splunk only, off by default. A pack variable. |
+| `metadata.version` | The OCSF version, when the pack adds OCSF fields. |
 
 Use the `sourcetype` names of the vendor's Splunk add-on as `datatype` values,
 such as `dynatrace:problem` and `dynatrace:metrics_v2`. Do this also when the data

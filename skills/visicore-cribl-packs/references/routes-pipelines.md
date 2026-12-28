@@ -1,13 +1,13 @@
 # Routing
 
 Each Source adds a `datatype` field to its events through its `metadata`
-setting. Its value comes from a Pack variable. Routes compare the field with
+setting. Its value comes from a pack variable. Routes compare the field with
 that variable and send events to `output: __group` with
 `targetContext: group`.
 
 Ship every Source and every Collector schedule turned off.
 
-A Pack with Sources has no Destination. Users route its events to their own by
+A pack with Sources has no Destination. Users route its events to their own by
 `datatype` or by `__packsource`. The README gives both values.
 
 Sending events to the Worker Group's Routes needs Cribl 4.17.0, so set
