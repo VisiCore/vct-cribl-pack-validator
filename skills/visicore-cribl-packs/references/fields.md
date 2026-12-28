@@ -6,7 +6,10 @@
 | `__packsource` | Required, and a [norm in Cribl's packs](../../cribl/references/pack-norms.md). Fixed text, `'<pack_id>.<source>'`, that every Source sets. |
 | `sourcetype` | Splunk only, off by default. `sourcetype` = `datatype` by default; to override it, change the `datatype` variable. |
 | `index` | Splunk only, off by default. A pack variable. |
-| `metadata.version` | The OCSF version, when the pack adds OCSF fields. OCSF requires this field name. |
+| OCSF fields | Optional, off by default. `metadata.version` holds the OCSF version, because OCSF requires that name. |
+
+Add all OCSF fields in one Eval Function with the filter
+`C.vars.vct_enable_ocsf_fields`. That variable is `false` by default.
 
 Keep the OCSF version in one pack variable, `_vct_ocsf_metadata_version`. Every
 Pipeline that adds OCSF fields sets `metadata.version` from it. The `_` tells
