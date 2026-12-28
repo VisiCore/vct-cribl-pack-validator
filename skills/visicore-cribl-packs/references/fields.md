@@ -3,7 +3,7 @@
 | Field | Rule |
 | --- | --- |
 | `datatype` | Required, and VisiCore's own. A pack variable that Sources set and Routes filter on. |
-| `__packsource` | Required, and a [norm in Cribl's packs](../../cribl/references/pack-norms.md). `'<pack_id>.<source>'`, from the pack variable `_vct_packsource_<source>`. |
+| `__packsource` | Required, and a [norm in Cribl's packs](../../cribl/references/pack-norms.md). Always the text `'<pack_id>.<source>'`, written directly. |
 | `sourcetype` | Splunk only, off by default. Always set from `datatype`, never from `__packsource`. To override it, change the `datatype` variable. |
 | `index` | Splunk only, off by default. A pack variable. |
 | OCSF fields | Optional, off by default. `metadata.version` holds the OCSF version, because OCSF requires that name. |
@@ -20,9 +20,10 @@ Pipeline that adds OCSF fields sets `metadata.version` from it. The `_` tells
 people to leave a variable as it is. They can change any variable that starts
 with `vct_`.
 
-Write each `__packsource` value once, in its variable. The Source sets the field
-from it, and every filter compares with it:
-`__packsource==C.vars._vct_packsource_<source>`.
+Write the `__packsource` value directly in the Source, and in each filter that
+reads it: `__packsource=='<pack_id>.<source>'`. Don't make a variable for it. If a
+pack needs one anyway, its name starts with `__`, like the field:
+`__packsource_<source>`.
 
 A pack may filter its Routes on `__packsource` instead of `datatype`, as The Mac
 Pack does. It then sets `datatype` only for data that has a real Splunk
